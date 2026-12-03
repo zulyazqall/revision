@@ -27,6 +27,69 @@
       height: 1.55rem;
       width: 100%;
     }
+    /* Interactive answer states */
+    .mcq-opt {
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      margin: 0.1rem 0;
+    }
+    .mcq-opt:hover:not(.locked) {
+      background: #e0e7ff;
+    }
+    .mcq-opt.correct {
+      background: #dcfce7 !important;
+      border: 1.5px solid #16a34a;
+      color: #14532d;
+    }
+    .mcq-opt.wrong {
+      background: #fee2e2 !important;
+      border: 1.5px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .mcq-opt.locked {
+      cursor: default;
+      pointer-events: none;
+    }
+    .mcq-opt.reveal-correct {
+      background: #dcfce7 !important;
+      border: 1.5px solid #16a34a;
+    }
+    .match-select {
+      min-width: 3.2rem;
+      padding: 0.2rem 0.35rem;
+      border-radius: 0.4rem;
+      border: 1.5px solid #94a3b8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      background: white;
+    }
+    .match-select.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .match-select.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+    }
+    .score-pill {
+      font-variant-numeric: tabular-nums;
+    }
+    .model-ans {
+      display: none;
+      margin-top: 0.4rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.5rem;
+      background: #fef3c7;
+      border: 1px solid #fbbf24;
+      font-size: 0.7rem;
+      color: #78350f;
+      line-height: 1.4;
+    }
+    .model-ans.visible {
+      display: block;
+    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -81,6 +144,19 @@
       .answer-key-box.hidden-print {
         display: none !important;
       }
+      /* Show static print versions, hide interactive UI */
+      .print-only {
+        display: flex !important;
+      }
+      .mcq-opt.no-print,
+      .match-select,
+      button.no-print,
+      .no-print {
+        display: none !important;
+      }
+    }
+    .print-only {
+      display: none;
     }
   </style>
 </head>
@@ -100,7 +176,7 @@
               Oxford Computing Practice-Only Worksheet Hub
             </h1>
             <p class="text-xs text-slate-500 font-medium">
-              Grades 1, 2, 3, 4, 6, 8 &amp; 9 • Units 3 &amp; 4 • 14 Printable Worksheets (420 Practice Items) • Illustrated for Grades 1–6
+              Grades 1–9 • Units 3 &amp; 4 • 14 Worksheets • Click answers to check • Illustrated for Grades 1–6
             </p>
           </div>
         </div>
@@ -1014,6 +1090,170 @@
     let allKeysShown = false;
     const singleKeyStates = {};
 
+    // Interactive answer state
+    const studentAnswers = {};
+    // Cache shuffled MCQ so option order stays stable while the student works
+    const shuffledMcqCache = {};
+
+    function ensureWsState(wsId) {
+      if (!studentAnswers[wsId]) {
+        studentAnswers[wsId] = {
+          mcq: {}, match: {}, mcqLocked: {}, matchChecked: false,
+          shortAns: {}, vocab: {}, name: '', className: '', date: ''
+        };
+      }
+      return studentAnswers[wsId];
+    }
+
+    /** Shuffle MCQ options once per worksheet so the correct letter is random (not always A) */
+    function getShuffledMcq(ws) {
+      if (!shuffledMcqCache[ws.id]) {
+        const letters = ['A', 'B', 'C', 'D'];
+        shuffledMcqCache[ws.id] = ws.mcq.map(m => {
+          const items = m.opts.map((opt, i) => ({
+            opt,
+            correct: letters[i] === m.ans
+          }));
+          // Fisher–Yates shuffle
+          for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+          }
+          return {
+            q: m.q,
+            opts: items.map(x => x.opt),
+            ans: letters[items.findIndex(x => x.correct)]
+          };
+        });
+      }
+      return shuffledMcqCache[ws.id];
+    }
+
+    function updateScoreDisplay(wsId) {
+      const st = ensureWsState(wsId);
+      const ws = WORKSHEETS_DATA.find(w => w.id === wsId);
+      if (!ws) return;
+      const shuffled = getShuffledMcq(ws);
+      let mcqCorrect = 0;
+      shuffled.forEach((m, i) => {
+        if (st.mcq[i] === m.ans) mcqCorrect++;
+      });
+      let matchCorrect = 0;
+      if (st.matchChecked) {
+        ws.matching.answers.forEach((pair, i) => {
+          const letter = pair.split('-')[1];
+          if (st.match[i] === letter) matchCorrect++;
+        });
+      }
+      const totalPossible = 15; // 10 MCQ + 5 Matching
+      const earned = mcqCorrect + matchCorrect;
+      const el = document.getElementById('score-' + wsId);
+      if (el) {
+        el.innerHTML = `<span class="font-extrabold text-indigo-700">${earned}</span><span class="text-slate-500"> / ${totalPossible}</span>
+          <span class="text-[10px] text-slate-400 ml-1">(MCQ ${mcqCorrect}/10 · Match ${matchCorrect}/5)</span>`;
+      }
+    }
+
+    function selectMcq(wsId, qIdx, letter) {
+      const st = ensureWsState(wsId);
+      if (st.mcqLocked[qIdx]) return;
+      const ws = WORKSHEETS_DATA.find(w => w.id === wsId);
+      if (!ws) return;
+      const shuffled = getShuffledMcq(ws);
+      const correct = shuffled[qIdx].ans;
+      st.mcq[qIdx] = letter;
+      st.mcqLocked[qIdx] = true;
+
+      const container = document.getElementById(`mcq-${wsId}-${qIdx}`);
+      if (!container) return;
+      container.querySelectorAll('.mcq-opt').forEach(opt => {
+        opt.classList.add('locked');
+        const l = opt.dataset.letter;
+        if (l === correct) {
+          opt.classList.add('correct', 'reveal-correct');
+          if (l === letter) {
+            opt.innerHTML = opt.innerHTML.replace(/<\/span>\s*$/, '') + ' <span class="text-green-700 font-bold">✓</span>';
+          } else {
+            opt.innerHTML = opt.innerHTML.replace(/<\/span>\s*$/, '') + ' <span class="text-green-700 font-bold text-[10px]">✓ correct</span>';
+          }
+        } else if (l === letter) {
+          opt.classList.add('wrong');
+          opt.innerHTML = opt.innerHTML.replace(/<\/span>\s*$/, '') + ' <span class="text-red-700 font-bold">✗</span>';
+        }
+      });
+      updateScoreDisplay(wsId);
+      showToast(letter === correct ? 'Correct! ✓' : 'Not quite — the correct answer is highlighted');
+    }
+
+    function checkMatching(wsId) {
+      const st = ensureWsState(wsId);
+      const ws = WORKSHEETS_DATA.find(w => w.id === wsId);
+      if (!ws) return;
+      st.matchChecked = true;
+      let allAnswered = true;
+      ws.matching.terms.forEach((_, i) => {
+        const sel = document.getElementById(`match-${wsId}-${i}`);
+        if (!sel || !sel.value) { allAnswered = false; return; }
+        st.match[i] = sel.value;
+      });
+      if (!allAnswered) {
+        showToast('Please choose a letter for every term first');
+        st.matchChecked = false;
+        return;
+      }
+      ws.matching.answers.forEach((pair, i) => {
+        const letter = pair.split('-')[1];
+        const sel = document.getElementById(`match-${wsId}-${i}`);
+        if (!sel) return;
+        sel.classList.remove('correct', 'wrong');
+        if (sel.value === letter) {
+          sel.classList.add('correct');
+        } else {
+          sel.classList.add('wrong');
+        }
+        sel.disabled = true;
+      });
+      updateScoreDisplay(wsId);
+      const correctCount = ws.matching.answers.filter((pair, i) => st.match[i] === pair.split('-')[1]).length;
+      showToast(`Matching: ${correctCount} / 5 correct`);
+    }
+
+    function resetWorksheetAnswers(wsId) {
+      delete studentAnswers[wsId];
+      delete shuffledMcqCache[wsId]; // new random option order on next try
+      renderWorksheets();
+      setTimeout(() => {
+        const el = document.getElementById(wsId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+      showToast('Answers reset — options reshuffled');
+    }
+
+    function saveTextField(wsId, field, value) {
+      const st = ensureWsState(wsId);
+      st[field] = value;
+    }
+
+    function saveShortAns(wsId, idx, value) {
+      const st = ensureWsState(wsId);
+      st.shortAns[idx] = value;
+    }
+
+    function saveVocab(wsId, idx, value) {
+      const st = ensureWsState(wsId);
+      st.vocab[idx] = value;
+    }
+
+    function toggleModelAnswer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('visible');
+      const btn = document.querySelector(`[data-target="${id}"]`);
+      if (btn) {
+        btn.textContent = el.classList.contains('visible') ? 'Hide model answer' : 'Show model answer';
+      }
+    }
+
     const ACCENT_STYLES = {
       sky: { pill: "bg-sky-100 text-sky-800 border-sky-200", border: "border-t-sky-600", dot: "bg-sky-500" },
       teal: { pill: "bg-teal-100 text-teal-800 border-teal-200", border: "border-t-teal-600", dot: "bg-teal-500" },
@@ -1025,11 +1265,20 @@
     };
 
     function escapeHTML(text) {
-      return text
+      return String(text == null ? '' : text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/\n/g, "<br>");
+    }
+
+    /** Escape for input/textarea values (keep newlines, escape quotes) */
+    function escapeAttr(text) {
+      return String(text == null ? '' : text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function getFilteredWorksheets() {
@@ -1509,19 +1758,31 @@
                 ${ws.title}
               </h2>
 
-              <!-- Student Name / Class / Date Header -->
+              <!-- Student Name / Class / Date Header (typeable) -->
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <div class="sm:col-span-5 flex items-end gap-1.5">
+                <div class="sm:col-span-5 flex items-center gap-1.5">
                   <span class="shrink-0">Student Name:</span>
-                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                  <input type="text" placeholder="Type your name..."
+                    value="${escapeAttr(ensureWsState(ws.id).name || '')}"
+                    oninput="saveTextField('${ws.id}', 'name', this.value)"
+                    class="no-print flex-1 h-7 px-2 rounded border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white" />
+                  <div class="print-only border-b border-slate-400 flex-1 h-4"></div>
                 </div>
-                <div class="sm:col-span-4 flex items-end gap-1.5">
+                <div class="sm:col-span-4 flex items-center gap-1.5">
                   <span class="shrink-0">Class / Section:</span>
-                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                  <input type="text" placeholder="e.g. 3A"
+                    value="${escapeAttr(ensureWsState(ws.id).className || '')}"
+                    oninput="saveTextField('${ws.id}', 'className', this.value)"
+                    class="no-print flex-1 h-7 px-2 rounded border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white" />
+                  <div class="print-only border-b border-slate-400 flex-1 h-4"></div>
                 </div>
-                <div class="sm:col-span-3 flex items-end gap-1.5">
+                <div class="sm:col-span-3 flex items-center gap-1.5">
                   <span class="shrink-0">Date:</span>
-                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                  <input type="text" placeholder="DD/MM/YYYY"
+                    value="${escapeAttr(ensureWsState(ws.id).date || '')}"
+                    oninput="saveTextField('${ws.id}', 'date', this.value)"
+                    class="no-print flex-1 h-7 px-2 rounded border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white" />
+                  <div class="print-only border-b border-slate-400 flex-1 h-4"></div>
                 </div>
               </div>
             </div>
@@ -1529,21 +1790,46 @@
             <!-- Concept Illustration (especially helpful for Grades 1–6) -->
             ${getIllustration(ws)}
 
-            <!-- PART A: Multiple Choice (10 Questions) -->
+            <!-- Live Score + Reset (interactive only) -->
+            <div class="no-print mb-5 flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-extrabold text-indigo-900">Your interactive score:</span>
+                <span id="score-${ws.id}" class="score-pill text-sm">
+                  <span class="font-extrabold text-indigo-700">0</span><span class="text-slate-500"> / 15</span>
+                  <span class="text-[10px] text-slate-400 ml-1">(MCQ 0/10 · Match 0/5)</span>
+                </span>
+              </div>
+              <button onclick="resetWorksheetAnswers('${ws.id}')"
+                class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">
+                Reset answers
+              </button>
+            </div>
+
+            <!-- PART A: Multiple Choice (10 Questions) — CLICKABLE -->
             <section class="mb-7">
-              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+              <div class="flex flex-wrap items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5 gap-2">
                 <h3 class="text-sm font-extrabold text-slate-900">Part A: Multiple Choice Questions</h3>
-                <span class="text-xs font-bold text-slate-600">Circle the correct letter A, B, C, or D (10 × 1 = 10 marks)</span>
+                <span class="text-xs font-bold text-slate-600 no-print">Click an option to check • 10 × 1 = 10 marks</span>
+                <span class="text-xs font-bold text-slate-600 print-only">Circle the correct letter A, B, C, or D (10 × 1 = 10 marks)</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                ${ws.mcq.map((m, idx) => `
-                  <div class="avoid-break p-3.5 rounded-xl border border-slate-200 bg-slate-50/40">
+                ${getShuffledMcq(ws).map((m, idx) => `
+                  <div class="avoid-break p-3.5 rounded-xl border border-slate-200 bg-slate-50/40" id="mcq-${ws.id}-${idx}">
                     <p class="text-xs font-bold text-slate-900 mb-2 leading-relaxed">
                       <span class="text-indigo-700 mr-1">${idx + 1}.</span>${escapeHTML(m.q)}
                     </p>
-                    <ul class="space-y-1 text-xs text-slate-700 pl-0.5">
+                    <ul class="space-y-0.5 text-xs text-slate-700 pl-0.5">
                       ${['A', 'B', 'C', 'D'].map((ltr, oIdx) => `
-                        <li class="flex items-start gap-2">
+                        <li class="mcq-opt no-print flex items-start gap-2 border border-transparent"
+                            data-letter="${ltr}"
+                            onclick="selectMcq('${ws.id}', ${idx}, '${ltr}')">
+                          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-slate-400 text-[10px] font-bold shrink-0 mt-0.5 bg-white">${ltr}</span>
+                          <span>${escapeHTML(m.opts[oIdx])}</span>
+                        </li>
+                      `).join('')}
+                      <!-- Print-only static list (same shuffled order) -->
+                      ${['A', 'B', 'C', 'D'].map((ltr, oIdx) => `
+                        <li class="print-only items-start gap-2">
                           <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-slate-400 text-[10px] font-bold shrink-0 mt-0.5">${ltr}</span>
                           <span>${escapeHTML(m.opts[oIdx])}</span>
                         </li>
@@ -1556,9 +1842,9 @@
 
             <!-- PART B: Short Answer (5 Questions) -->
             <section class="mb-7">
-              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+              <div class="flex flex-wrap items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5 gap-2">
                 <h3 class="text-sm font-extrabold text-slate-900">Part B: Short Answer Questions</h3>
-                <span class="text-xs font-bold text-slate-600">Write clear, complete answers on the lines below (5 × 2 = 10 marks)</span>
+                <span class="text-xs font-bold text-slate-600">Write your answer, then reveal the model solution (5 × 2 = 10 marks)</span>
               </div>
               <div class="space-y-4">
                 ${ws.shortAns.map((sa, idx) => `
@@ -1566,25 +1852,49 @@
                     <p class="text-xs font-bold text-slate-900 mb-1 leading-relaxed">
                       <span class="text-indigo-700 mr-1">${idx + 1}.</span>${escapeHTML(sa.q)}
                     </p>
-                    <div class="write-line"></div>
-                    <div class="write-line"></div>
+                    <textarea
+                      rows="2"
+                      placeholder="Type your answer here..."
+                      oninput="saveShortAns('${ws.id}', ${idx}, this.value)"
+                      class="no-print w-full mt-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white resize-y min-h-[2.75rem]"
+                    >${escapeAttr(ensureWsState(ws.id).shortAns[idx] || '')}</textarea>
+                    <div class="print-only">
+                      <div class="write-line"></div>
+                      <div class="write-line"></div>
+                    </div>
+                    <div class="no-print mt-1.5">
+                      <button data-target="sa-${ws.id}-${idx}" onclick="toggleModelAnswer('sa-${ws.id}-${idx}')"
+                        class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-300 px-2.5 py-1 rounded-md hover:bg-amber-100 transition">
+                        Show model answer
+                      </button>
+                      <div id="sa-${ws.id}-${idx}" class="model-ans">${escapeHTML(sa.ans)}</div>
+                    </div>
                   </div>
                 `).join('')}
               </div>
             </section>
 
-            <!-- PART C: Matching Questions (5 Items) -->
+            <!-- PART C: Matching Questions (5 Items) — INTERACTIVE -->
             <section class="mb-7 avoid-break">
-              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+              <div class="flex flex-wrap items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5 gap-2">
                 <h3 class="text-sm font-extrabold text-slate-900">Part C: Matching Questions</h3>
-                <span class="text-xs font-bold text-slate-600">Match each numbered term (1–5) with its description (A–E) (5 × 1 = 5 marks)</span>
+                <span class="text-xs font-bold text-slate-600">Choose a letter for each term, then press Check (5 × 1 = 5 marks)</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/40">
                 <div class="md:col-span-5 space-y-2">
                   <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Terms / Blocks</p>
-                  ${ws.matching.terms.map(t => `
-                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-900">
-                      ${escapeHTML(t)}
+                  ${ws.matching.terms.map((t, i) => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-900 flex items-center justify-between gap-2">
+                      <span>${escapeHTML(t)}</span>
+                      <select id="match-${ws.id}-${i}" class="match-select no-print" onchange="ensureWsState('${ws.id}').match[${i}]=this.value">
+                        <option value="">?</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                      </select>
+                      <span class="print-only font-mono text-slate-400">____</span>
                     </div>
                   `).join('')}
                 </div>
@@ -1598,8 +1908,15 @@
                   `).join('')}
                 </div>
               </div>
-              <!-- Answer Strip -->
-              <div class="mt-3 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap items-center justify-between gap-3 text-xs font-extrabold text-slate-800">
+              <div class="mt-3 no-print flex flex-wrap items-center gap-3">
+                <button onclick="checkMatching('${ws.id}')"
+                  class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+                  Check Matching Answers
+                </button>
+                <span class="text-[11px] text-slate-500">Select A–E for each term, then click Check</span>
+              </div>
+              <!-- Print-only answer strip -->
+              <div class="mt-3 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex-wrap items-center justify-between gap-3 text-xs font-extrabold text-slate-800 print-only">
                 <span>Write your matching letters here:</span>
                 <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono">
                   <span>1. ______</span>
@@ -1613,17 +1930,30 @@
 
             <!-- PART D: Computing Vocabulary (10 Terms) -->
             <section class="mb-6 avoid-break">
-              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+              <div class="flex flex-wrap items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5 gap-2">
                 <h3 class="text-sm font-extrabold text-slate-900">Part D: Computing Vocabulary</h3>
-                <span class="text-xs font-bold text-slate-600">Define each key unit term in your own words (10 × 1 = 10 marks)</span>
+                <span class="text-xs font-bold text-slate-600">Write your definition, then reveal the model one (10 × 1 = 10 marks)</span>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
                 ${ws.vocab.map((v, idx) => `
-                  <div class="flex items-end gap-2">
-                    <span class="text-xs font-extrabold text-slate-900 shrink-0 pb-0.5">
-                      <span class="text-indigo-700">${idx + 1}.</span> ${escapeHTML(v.term)}:
-                    </span>
-                    <div class="vocab-line flex-1"></div>
+                  <div class="avoid-break">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold text-slate-900 shrink-0">
+                        <span class="text-indigo-700">${idx + 1}.</span> ${escapeHTML(v.term)}:
+                      </span>
+                      <input type="text" placeholder="Type definition..."
+                        value="${escapeAttr(ensureWsState(ws.id).vocab[idx] || '')}"
+                        oninput="saveVocab('${ws.id}', ${idx}, this.value)"
+                        class="no-print flex-1 h-7 px-2 text-xs border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-400 bg-white" />
+                      <div class="print-only vocab-line flex-1"></div>
+                    </div>
+                    <div class="no-print mt-1">
+                      <button data-target="vocab-${ws.id}-${idx}" onclick="toggleModelAnswer('vocab-${ws.id}-${idx}')"
+                        class="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded hover:bg-amber-100 transition">
+                        Show model answer
+                      </button>
+                      <div id="vocab-${ws.id}-${idx}" class="model-ans">${escapeHTML(v.def)}</div>
+                    </div>
                   </div>
                 `).join('')}
               </div>
@@ -1649,9 +1979,9 @@
 
                 <div class="space-y-3.5">
                   <div>
-                    <p class="font-extrabold text-slate-900 mb-1">Part A: Multiple Choice (10 Marks)</p>
+                    <p class="font-extrabold text-slate-900 mb-1">Part A: Multiple Choice (10 Marks) — current shuffled order</p>
                     <p class="font-mono text-[11px] bg-white p-2.5 rounded-lg border border-amber-200 leading-relaxed">
-                      ${ws.mcq.map((m, i) => `Q${i + 1}: ${m.ans}`).join('  |  ')}
+                      ${getShuffledMcq(ws).map((m, i) => `Q${i + 1}: ${m.ans}`).join('  |  ')}
                     </p>
                   </div>
 
@@ -1683,6 +2013,50 @@
           </article>
         `;
       }).join('');
+
+      // Restore previously answered interactive state after re-render
+      filtered.forEach(ws => {
+        const st = studentAnswers[ws.id];
+        if (!st) return;
+        // Restore MCQ (using shuffled answer key)
+        const shuffled = getShuffledMcq(ws);
+        Object.keys(st.mcq || {}).forEach(qIdx => {
+          const letter = st.mcq[qIdx];
+          if (letter && st.mcqLocked[qIdx]) {
+            const correct = shuffled[qIdx].ans;
+            const container = document.getElementById(`mcq-${ws.id}-${qIdx}`);
+            if (!container) return;
+            container.querySelectorAll('.mcq-opt').forEach(opt => {
+              opt.classList.add('locked');
+              const l = opt.dataset.letter;
+              if (l === correct) {
+                opt.classList.add('correct', 'reveal-correct');
+              } else if (l === letter) {
+                opt.classList.add('wrong');
+              }
+            });
+          }
+        });
+        // Restore matching
+        if (st.matchChecked) {
+          ws.matching.answers.forEach((pair, i) => {
+            const letter = pair.split('-')[1];
+            const sel = document.getElementById(`match-${ws.id}-${i}`);
+            if (!sel) return;
+            if (st.match[i]) sel.value = st.match[i];
+            sel.disabled = true;
+            sel.classList.remove('correct', 'wrong');
+            if (st.match[i] === letter) sel.classList.add('correct');
+            else sel.classList.add('wrong');
+          });
+        } else {
+          Object.keys(st.match || {}).forEach(i => {
+            const sel = document.getElementById(`match-${ws.id}-${i}`);
+            if (sel && st.match[i]) sel.value = st.match[i];
+          });
+        }
+        updateScoreDisplay(ws.id);
+      });
     }
 
     function setGradeFilter(grade) {
