@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford Computing Practice-Only Worksheet Hub (Grades 1–9) — Illustrated</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .write-line {
+      border-bottom: 1.5px solid #94a3b8;
+      height: 1.75rem;
+      width: 100%;
+    }
+    .vocab-line {
+      border-bottom: 1.5px solid #94a3b8;
+      height: 1.55rem;
+      width: 100%;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 11mm 13mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 9.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .main-layout {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .worksheet-card {
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none !important;
+        border: 1.5px solid #334155 !important;
+        border-radius: 6px !important;
+        margin-bottom: 0 !important;
+        padding: 14px 18px !important;
+      }
+      .worksheet-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .answer-key-box.hidden-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Navigation & Export Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shadow-xs">
+            OX-P
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+              Oxford Computing Practice-Only Worksheet Hub
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              Grades 1, 2, 3, 4, 6, 8 &amp; 9 • Units 3 &amp; 4 • 14 Printable Worksheets (420 Practice Items) • Illustrated for Grades 1–6
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleAllKeysBtn" onclick="toggleAllKeys()"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5 shadow-2xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span id="toggleAllKeysLabel">Show All Answer Keys</span>
+          </button>
+
+          <button onclick="window.print()"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition flex items-center gap-1.5 shadow-2xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Save as PDF / Print</span>
+          </button>
+
+          <button onclick="downloadStandaloneHTML()"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1.5 shadow-2xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Search Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+        <!-- Grade Pills -->
+        <div class="flex flex-wrap items-center gap-1" id="gradeFilterGroup">
+          <button data-grade="all" onclick="setGradeFilter('all')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white transition">All Grades</button>
+          <button data-grade="1" onclick="setGradeFilter('1')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 1</button>
+          <button data-grade="2" onclick="setGradeFilter('2')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 2</button>
+          <button data-grade="3" onclick="setGradeFilter('3')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 3</button>
+          <button data-grade="4" onclick="setGradeFilter('4')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 4</button>
+          <button data-grade="6" onclick="setGradeFilter('6')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 6</button>
+          <button data-grade="8" onclick="setGradeFilter('8')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 8</button>
+          <button data-grade="9" onclick="setGradeFilter('9')" class="grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Grade 9</button>
+        </div>
+
+        <!-- Unit Filter + Search -->
+        <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" id="unitFilterGroup">
+            <button data-unit="all" onclick="setUnitFilter('all')" class="unit-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-700 shadow-2xs transition">Both Units</button>
+            <button data-unit="3" onclick="setUnitFilter('3')" class="unit-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Unit 3 Only</button>
+            <button data-unit="4" onclick="setUnitFilter('4')" class="unit-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Unit 4 Only</button>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="searchInput" oninput="handleSearch(this.value)"
+              placeholder="Search topic, block, or keyword..."
+              class="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 absolute right-2 top-1.5 text-xs font-bold">✕</button>
+          </div>
+
+          <span id="statsBadge" class="hidden xl:inline-block text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg shrink-0">
+            14 Worksheets • 420 Items
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="main-layout max-w-[1600px] mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+
+    <!-- Sticky Left Sidebar Master Index -->
+    <aside class="no-print w-full lg:w-80 shrink-0">
+      <div class="lg:sticky lg:top-32 bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 flex flex-col gap-3 max-h-[calc(100vh-9rem)]">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1-File Master Index</h2>
+          <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">14 Units</span>
+        </div>
+        <nav id="sidebarIndex" class="overflow-y-auto pr-1 space-y-2 text-xs">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Worksheets Container -->
+    <main id="worksheetsContainer" class="flex-1 min-w-0 space-y-10">
+      <!-- Populated dynamically -->
+    </main>
+
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Ready</span>
+  </div>
+
+  <script>
+    const WORKSHEETS_DATA = [
+      // ==================== 1. GRADE 1 UNIT 3 ====================
+      {
+        id: "g1-u3",
+        grade: 1,
+        unit: 3,
+        accent: "sky",
+        bookRef: "Oxford International Primary Computing Student Book 1 • Unit 3",
+        title: "Unit 3: Computational Thinking – Catch the Mouse",
+        mcq: [
+          { q: "What is a clear, step-by-step set of instructions for a computer called?", opts: ["A monitor", "An algorithm", "A costume", "A speaker"], ans: "B" },
+          { q: "What is the background area in Scratch where sprites move and act called?", opts: ["The Stage", "The Keyboard", "The Trash Can", "The Printer"], ans: "A" },
+          { q: "What is a character or object on the Scratch stage (such as the Cat or Hedgehog) called?", opts: ["A button", "A wire", "A sprite", "A folder"], ans: "C" },
+          { q: "Which group of blue Scratch blocks makes a sprite move forward or turn?", opts: ["Sound blocks", "Motion blocks", "Looks blocks", "Pen blocks"], ans: "B" },
+          { q: "In the 'Catch the Mouse' game, which block makes the sprite follow your mouse cursor?", opts: ["point towards [mouse-pointer]", "hide", "stop all", "next backdrop"], ans: "A" },
+          { q: "In what order does Scratch read and run connected code blocks?", opts: ["From bottom to top", "From top to bottom", "In random order", "From right to left"], ans: "B" },
+          { q: "Which of these is an INPUT action you give to a computer game?", opts: ["Hearing a meow sound", "Pressing an arrow key on the keyboard", "Seeing the score on the monitor", "Printing a picture"], ans: "B" },
+          { q: "Which of these is an OUTPUT from the computer during the Hedgehog Game?", opts: ["Clicking the mouse button", "Typing on the keyboard", "Seeing the Hedgehog move across the Stage", "Touching the touchpad"], ans: "C" },
+          { q: "In the Hedgehog Game, what happens when the Scratch Cat touches the spiky Hedgehog?", opts: ["The computer turns off", "The Cat reacts (e.g., says 'Ouch!')", "The keyboard locks", "The mouse disappears"], ans: "B" },
+          { q: "Why must instructions in an algorithm be in the exact right order?", opts: ["So the computer follows the steps properly to reach the goal", "To make the screen brighter", "To save battery power", "To change the mouse color"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain in your own words what an algorithm is.", ans: "An algorithm is a clear, step-by-step set of instructions used to solve a problem or complete a task." },
+          { q: "Name two INPUT devices you can use to control a sprite in Scratch.", ans: "A computer mouse (or touchpad) and a keyboard (arrow keys / spacebar)." },
+          { q: "Give two examples of computer OUTPUTS you can see or hear on the Scratch Stage.", ans: "Seeing a sprite move across the stage and hearing a sound effect from the speakers." },
+          { q: "In the 'Catch the Mouse' project, how does the Cat sprite know which way to move toward the mouse pointer?", ans: "It uses a Motion block ('point towards mouse-pointer') combined with a 'move steps' block." },
+          { q: "Describe the sequence of events in the Hedgehog Game when the player moves the Cat into the Hedgehog.", ans: "The player inputs movement commands, the Cat moves on the Stage, touches the Hedgehog sprite, and outputs a reaction such as saying 'Ouch!'." }
+        ],
+        matching: {
+          terms: [
+            "1. Algorithm",
+            "2. Stage",
+            "3. Sprite",
+            "4. Input",
+            "5. Output"
+          ],
+          descriptions: [
+            { letter: "A", text: "A character or object in Scratch that follows code blocks" },
+            { letter: "B", text: "Information or actions sent INTO the computer by the user" },
+            { letter: "C", text: "A step-by-step set of instructions in the right order" },
+            { letter: "D", text: "What the computer shows on screen or plays through speakers" },
+            { letter: "E", text: "The background area in Scratch where sprites perform" }
+          ],
+          answers: ["1-C", "2-E", "3-A", "4-B", "5-D"]
+        },
+        vocab: [
+          { term: "Algorithm", def: "A clear, step-by-step set of instructions used to complete a task." },
+          { term: "Scratch", def: "A block-based visual programming language used to create stories and games." },
+          { term: "Stage", def: "The background screen area in Scratch where sprites move and perform." },
+          { term: "Sprite", def: "A character or object on the Scratch stage controlled by code blocks." },
+          { term: "Code Block", def: "A puzzle-shaped command in Scratch that snaps together with other blocks." },
+          { term: "Sequence", def: "The exact top-to-bottom order in which instructions are carried out." },
+          { term: "Motion Block", def: "A blue Scratch block used to move, turn, or point a sprite." },
+          { term: "Mouse Pointer", def: "The on-screen arrow controlled by moving the computer mouse." },
+          { term: "Input", def: "Actions or data sent into a computer by a user (such as key presses or mouse clicks)." },
+          { term: "Output", def: "What a computer produces for the user to see or hear (such as movement or sound)." }
+        ]
+      },
+
+      // ==================== 2. GRADE 1 UNIT 4 ====================
+      {
+        id: "g1-u4",
+        grade: 1,
+        unit: 4,
+        accent: "sky",
+        bookRef: "Oxford International Primary Computing Student Book 1 • Unit 4",
+        title: "Unit 4: Programming – Play with Scratch",
+        mcq: [
+          { q: "Which Scratch block is commonly placed at the top of a script to start a program?", opts: ["when green flag clicked", "move 10 steps", "next costume", "play sound Meow"], ans: "A" },
+          { q: "Where do you click in Scratch to add a new character like a Penguin or Monkey?", opts: ["The Choose a Sprite icon", "The Volume button", "The Red Stop Sign", "The File Save button"], ans: "A" },
+          { q: "What happens when you click the small trash can icon on a sprite in the Sprite List?", opts: ["It makes the sprite bigger", "It deletes the sprite from the project", "It plays a song", "It changes the background"], ans: "B" },
+          { q: "What are the different poses or appearances belonging to a single sprite called?", opts: ["Stages", "Costumes", "Keyboards", "Pointers"], ans: "B" },
+          { q: "Which purple Looks block switches a sprite to its next pose to create a walking animation?", opts: ["say Hello!", "next costume", "go to x: 0 y: 0", "turn 15 degrees"], ans: "B" },
+          { q: "Which block displays a white speech bubble with words above a sprite?", opts: ["say [Hello!] for (2) seconds", "play sound [Pop]", "move (10) steps", "when green flag clicked"], ans: "A" },
+          { q: "Which category of pink/magenta Scratch blocks lets a sprite make noises or music?", opts: ["Motion", "Sound", "Events", "Operators"], ans: "B" },
+          { q: "Can you place two or more different sprites on the Scratch Stage at the same time?", opts: ["No, only one sprite is allowed", "Yes, each sprite can have its own script", "Only if they are the same color", "Only when the monitor is off"], ans: "B" },
+          { q: "What is a mistake in a computer program that stops it from working properly called?", opts: ["A bug", "A stage", "A flag", "A speaker"], ans: "A" },
+          { q: "What do we call finding and fixing a mistake in a Scratch script?", opts: ["Printing", "Debugging", "Deleting", "Coloring"], ans: "B" }
+        ],
+        shortAns: [
+          { q: "Why is the 'when green flag clicked' block important when building a Scratch program?", ans: "It acts as the starting event trigger that tells Scratch when to begin running the connected script." },
+          { q: "How do you make a sprite look like it is walking or flapping its wings in Scratch?", ans: "By switching between its different costumes using the 'next costume' block." },
+          { q: "How can two sprites have a conversation on the Stage in Scratch?", ans: "By adding two sprites and using 'say' blocks so each sprite displays speech bubbles." },
+          { q: "A student snapped 'move 10 steps' and 'say Hi!' together, but nothing happens when they click the Green Flag. What is missing?", ans: "They forgot to snap the 'when green flag clicked' Event block onto the top of the script." },
+          { q: "What steps do you take to remove an unwanted sprite and add a new one from the Scratch library?", ans: "Click the trash can icon on the unwanted sprite to delete it, then click 'Choose a Sprite' to pick a new character from the library." }
+        ],
+        matching: {
+          terms: [
+            "1. when green flag clicked",
+            "2. Costume",
+            "3. next costume",
+            "4. say [Hello!] block",
+            "5. Debugging"
+          ],
+          descriptions: [
+            { letter: "A", text: "A different pose or appearance belonging to a sprite" },
+            { letter: "B", text: "Displays a text speech bubble above a character" },
+            { letter: "C", text: "The Event block that starts running a script" },
+            { letter: "D", text: "Finding and fixing mistakes in a program" },
+            { letter: "E", text: "Switches a sprite's pose to animate movement" }
+          ],
+          answers: ["1-C", "2-A", "3-E", "4-B", "5-D"]
+        },
+        vocab: [
+          { term: "Program", def: "A set of coded instructions that a computer follows to perform a task." },
+          { term: "Script", def: "A stack of connected Scratch code blocks attached to a sprite." },
+          { term: "Green Flag", def: "The button clicked to start running Scratch programs." },
+          { term: "Event Block", def: "A hat-shaped block that triggers a script when an action happens." },
+          { term: "Sprite Library", def: "The built-in collection of ready-made characters and objects in Scratch." },
+          { term: "Costume", def: "One of several different pictures or poses a sprite can wear." },
+          { term: "Animation", def: "Making a character appear to move by changing costumes rapidly." },
+          { term: "Speech Bubble", def: "An on-screen text bubble created by a purple 'say' block." },
+          { term: "Sound Block", def: "A Scratch block that plays audio clips or sound effects." },
+          { term: "Bug", def: "An error or mistake in a program that causes unexpected behavior." }
+        ]
+      },
+
+      // ==================== 3. GRADE 2 UNIT 3 ====================
+      {
+        id: "g2-u3",
+        grade: 2,
+        unit: 3,
+        accent: "teal",
+        bookRef: "Oxford International Primary Computing Student Book 2 • Unit 3",
+        title: "Unit 3: Computational Thinking – Making a Good Plan",
+        mcq: [
+          { q: "What is breaking a big problem or game down into smaller, manageable actions called?", opts: ["Decomposition", "Printing", "Coloring", "Deleting"], ans: "A" },
+          { q: "Why is spotting patterns helpful when planning a task or route?", opts: ["It lets us reuse repeated steps instead of starting from scratch", "It turns off the monitor", "It erases the maze", "It changes the font size"], ans: "A" },
+          { q: "What is a written step-by-step plan created before coding on a computer called?", opts: ["An algorithm", "A mouse pad", "A speaker", "A wallpaper"], ans: "A" },
+          { q: "What happens when we translate an algorithm into Scratch blocks so a computer can execute it?", opts: ["We create a program", "We unplug the computer", "We delete the sprite", "We close the browser"], ans: "A" },
+          { q: "In the Frog Hop Game plan, which action must happen BEFORE the frog says how many points you got?", opts: ["Work out how many points you get", "Turn off the computer", "Close Scratch", "Delete the target"], ans: "A" },
+          { q: "What does an 'If–Then' rule do in a game plan or flowchart?", opts: ["Makes a decision based on whether a condition is true", "Repeats music forever", "Changes the computer wallpaper", "Prints a worksheet"], ans: "A" },
+          { q: "In a simple flowchart, what do the connecting arrows show?", opts: ["The exact order and direction of steps to follow", "The volume of the speakers", "The size of the keyboard", "The price of the tablet"], ans: "A" },
+          { q: "If a recipe says 'Bake the cake' BEFORE 'Mix the flour and eggs', what kind of error is this?", opts: ["A sequence (order) error", "A hardware error", "A screen brightness error", "A sound error"], ans: "A" },
+          { q: "In a maze routing puzzle, what happens if a robot turns right too early?", opts: ["It walks into a maze wall instead of the open path", "It wins immediately", "It jumps over the screen", "It fixes itself automatically"], ans: "A" },
+          { q: "Why do we run and test a program after writing it?", opts: ["To check that the computer follows our plan properly and fix any bugs", "To erase our hard work", "To lock the keyboard", "To make the screen dark"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain the difference between an algorithm and a computer program.", ans: "An algorithm is a step-by-step plan written for humans, while a program is that algorithm translated into code blocks for a computer to run." },
+          { q: "In the Frog Hop Game plan (Unit 3.5), list the four main actions in the correct order.", ans: "1. The user clicks the frog. 2. The frog jumps to a place on the target. 3. Work out how many points you get. 4. The frog says how many points you got." },
+          { q: "What is decomposition, and how does it help when planning a computer game?", ans: "Decomposition is breaking a big problem down into smaller, simpler steps so each part is easier to plan and code." },
+          { q: "Give an everyday example of an 'If–Then' decision rule.", ans: "If it is raining outside, then take an umbrella (or: If the frog lands on the red circle, then score 10 points)." },
+          { q: "A student wrote a maze algorithm: 'Forward 2, Turn Left, Forward 3', but the robot hits a wall on step 3 because it needed to turn Right. How do you debug the plan?", ans: "Change step 2 from 'Turn Left' to 'Turn Right' and re-test the route." }
+        ],
+        matching: {
+          terms: [
+            "1. Decomposition",
+            "2. Pattern",
+            "3. Algorithm",
+            "4. If–Then Rule",
+            "5. Flowchart"
+          ],
+          descriptions: [
+            { letter: "A", text: "A visual diagram using boxes and arrows to show step-by-step paths" },
+            { letter: "B", text: "Breaking a big task down into smaller, simpler actions" },
+            { letter: "C", text: "A decision rule that runs an action when a condition is true" },
+            { letter: "D", text: "A repeated sequence or similarity found across steps" },
+            { letter: "E", text: "A step-by-step plan written in exact order to solve a problem" }
+          ],
+          answers: ["1-B", "2-D", "3-E", "4-C", "5-A"]
+        },
+        vocab: [
+          { term: "Decomposition", def: "Breaking a complex problem or project down into smaller, manageable parts." },
+          { term: "Pattern", def: "A repeated design or sequence of steps that occurs more than once." },
+          { term: "Algorithm", def: "A clear, ordered step-by-step plan for solving a problem." },
+          { term: "Program", def: "An algorithm translated into computer code that a machine can execute." },
+          { term: "Sequence", def: "Putting actions in the exact logical order from start to finish." },
+          { term: "Flowchart", def: "A diagram using shapes and arrows to map out steps and decisions." },
+          { term: "Decision Path", def: "A branch in a plan where a choice determines which step happens next." },
+          { term: "If–Then Logic", def: "A conditional rule that performs an action only when a test is true." },
+          { term: "Maze Route", def: "The planned path of forward steps and turns needed to exit a maze." },
+          { term: "Debug", def: "To find and correct logical or sequence mistakes in a plan or program." }
+        ]
+      },
+
+      // ==================== 4. GRADE 2 UNIT 4 ====================
+      {
+        id: "g2-u4",
+        grade: 2,
+        unit: 4,
+        accent: "teal",
+        bookRef: "Oxford International Primary Computing Student Book 2 • Unit 4",
+        title: "Unit 4: Programming – The Frog Hop Game",
+        mcq: [
+          { q: "In the Frog Hop Game, which sprite does the player click to make it jump onto the target?", opts: ["The Frog sprite", "The Target backdrop", "The Score box", "The Stop button"], ans: "A" },
+          { q: "Which Event block starts a script when the player clicks directly on the Frog sprite?", opts: ["when this sprite clicked", "when green flag clicked", "forever", "move 10 steps"], ans: "A" },
+          { q: "Which orange Control block repeats the code blocks inside it over and over without stopping?", opts: ["forever loop", "say Hello", "go to random position", "set size to 70%"], ans: "A" },
+          { q: "What is the difference between a 'repeat (4)' block and a 'forever' block?", opts: ["'repeat (4)' stops after 4 times, while 'forever' keeps running until stopped", "'repeat (4)' never runs", "'forever' only runs once", "There is no difference"], ans: "A" },
+          { q: "In the Frog Hop Game, how does the program check if the Frog landed on the red center circle (10 points)?", opts: ["Using an 'if <touching color [red]?> then' block", "Using a 'play sound' block", "Using a 'next backdrop' block", "Using a 'turn 15 degrees' block"], ans: "A" },
+          { q: "What is a named container in Scratch (such as 'Score') that stores a changing number?", opts: ["A variable", "A costume", "A stage", "A speaker"], ans: "A" },
+          { q: "Which block resets the player's points to zero at the beginning of a new game?", opts: ["set [Score v] to (0)", "change [Score v] by (10)", "hide variable [Score v]", "say [Score]"], ans: "A" },
+          { q: "Which block adds 5 points to the player's current total when the frog lands on the yellow ring?", opts: ["change [Score v] by (5)", "set [Score v] to (0)", "move (5) steps", "wait (5) seconds"], ans: "A" },
+          { q: "What is a visual sketch of game scenes and actions drawn before coding called?", opts: ["A storyboard", "A keyboard", "A printer", "A hard drive"], ans: "A" },
+          { q: "Leo's frog only jumps once and stops instead of hopping continuously. What block does he need to wrap around his movement code?", opts: ["A 'forever' loop block", "A 'stop all' block", "A 'hide' block", "A 'clear' block"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain how the 'if <touching color [ ]?> then' block works in the Frog Hop Game.", ans: "It checks whether the Frog sprite is touching a specific target ring color; if true, it awards the matching points and says the score." },
+          { q: "Why do we use 'set [Score v] to (0)' under 'when green flag clicked'?", ans: "To reset the Score counter to zero so every new game starts fairly without leftover points from the previous game." },
+          { q: "How does a 'repeat' loop save time when writing a Scratch script?", ans: "Instead of stacking the same movement blocks many times, a repeat loop runs the enclosed blocks automatically a set number of times." },
+          { q: "Name two different Event blocks used to trigger actions in the Frog Hop Game.", ans: "'when green flag clicked' (to set up the game) and 'when this sprite clicked' (to make the frog jump)." },
+          { q: "During playtesting, a student notices that landing on the blue ring (2 points) adds 20 points instead of 2. How do they debug this?", ans: "Find the 'change [Score v] by (20)' block inside the blue color check and change 20 to 2." }
+        ],
+        matching: {
+          terms: [
+            "1. when this sprite clicked",
+            "2. forever loop",
+            "3. if... then block",
+            "4. Score variable",
+            "5. Storyboard"
+          ],
+          descriptions: [
+            { letter: "A", text: "Stores and updates the player's points during the game" },
+            { letter: "B", text: "Starts running code when the user taps or clicks the character" },
+            { letter: "C", text: "A sketched plan of game screens and actions before coding" },
+            { letter: "D", text: "Repeats enclosed blocks continuously until the game stops" },
+            { letter: "E", text: "Runs code inside it only when a condition (like touching a color) is true" }
+          ],
+          answers: ["1-B", "2-D", "3-E", "4-A", "5-C"]
+        },
+        vocab: [
+          { term: "Repeat Loop", def: "A control block that runs enclosed commands a fixed number of times." },
+          { term: "Forever Loop", def: "A control block that repeats enclosed commands endlessly until stopped." },
+          { term: "Event Trigger", def: "An action such as a mouse click or key press that starts a script." },
+          { term: "Conditional Block", def: "An 'if... then' block that makes decisions based on a condition." },
+          { term: "Color Sensing", def: "Checking whether a sprite is touching a chosen color on the stage." },
+          { term: "Variable", def: "A named storage box in memory that holds a changing value like Score." },
+          { term: "Counter", def: "A variable that increases or decreases each time an event happens." },
+          { term: "Initialize", def: "Setting starting values (such as Score = 0) when a program begins." },
+          { term: "Storyboard", def: "A sequence of drawings planning how a game or story will look and play." },
+          { term: "Playtesting", def: "Playing and testing a game to find bugs and check that rules work." }
+        ]
+      },
+
+      // ==================== 5. GRADE 3 UNIT 3 ====================
+      {
+        id: "g3-u3",
+        grade: 3,
+        unit: 3,
+        accent: "indigo",
+        bookRef: "Oxford International Primary Computing Student Book 3 • Unit 3",
+        title: "Unit 3: Computational Thinking – Turning Inputs into Outputs",
+        mcq: [
+          { q: "In Scratch, which of the following is an example of a program OUTPUT?", opts: ["A sprite displaying a speech bubble or playing a sound", "Pressing the spacebar", "Clicking the mouse", "Typing your name on the keyboard"], ans: "A" },
+          { q: "Which Scratch block is used to ask the user a question and wait for typed keyboard input?", opts: ["ask [What is your name?] and wait", "say [Hello!] for (2) seconds", "move (10) steps", "next costume"], ans: "A" },
+          { q: "Where does Scratch store the text or number that a user types into an 'ask' box?", opts: ["In the light-blue 'answer' reporter block", "In the backdrop name", "In the Red Stop sign", "In the costume number"], ans: "A" },
+          { q: "How do you build an interactive keyboard controller so a sprite moves right when the Right Arrow is pressed?", opts: ["Use 'when [right arrow] key pressed' connected to 'change x by (10)'", "Use 'when green flag clicked' and 'hide'", "Use 'stop all'", "Use 'clear graphic effects'"], ans: "A" },
+          { q: "Which color are the mathematical Operator blocks (+, -, *, /) in Scratch?", opts: ["Green", "Purple", "Yellow", "Red"], ans: "A" },
+          { q: "What will `say ((6) * (4))` output on the Scratch stage?", opts: ["24", "10", "64", "2"], ans: "A" },
+          { q: "Why should a programmer write an algorithm plan BEFORE snapping blocks together in Scratch?", opts: ["To organize the exact inputs, calculations, and outputs needed to solve the problem", "To make the computer run faster", "To change the keyboard language", "To delete old sprites"], ans: "A" },
+          { q: "What happens if you put an 'if <key [space] pressed?> then' check WITHOUT a 'forever' loop under the Green Flag?", opts: ["Scratch checks the key only once for a split second when the flag is clicked", "Scratch checks the key for 10 minutes", "The sprite moves forever", "The program crashes"], ans: "A" },
+          { q: "Why do we wrap input-checking blocks inside a 'forever' loop?", opts: ["So the program continuously listens for user inputs as long as it is running", "So the program stops immediately", "To hide all variables", "To turn off the stage"], ans: "A" },
+          { q: "Which sequence correctly turns a user's number input into a doubled output?", opts: ["ask [Enter number] and wait ➔ say ((answer) * (2))", "say ((answer) * (2)) ➔ ask [Enter number] and wait", "stop all ➔ ask [Enter number]", "hide ➔ next costume"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Define 'program input' and 'program output', giving one Scratch block example for each.", ans: "Program input is data or actions entered by the user (e.g., 'ask [ ] and wait' or 'when [space] key pressed'). Program output is what the computer shows or plays back (e.g., 'say [ ]' or 'play sound [ ]')." },
+          { q: "Explain how the 'ask [ ] and wait' block and the 'answer' block work together.", ans: "'ask [ ] and wait' pauses the script until the user types a response and presses Enter; Scratch immediately stores that typed response inside the 'answer' block." },
+          { q: "Write a 4-step algorithm for a simple Scratch calculator that asks for a number, adds 10 to it, and displays the result.", ans: "1. Start program. 2. Ask user to input a number. 3. Add 10 to the user's answer using a green (+) operator. 4. Output the result with a 'say' block." },
+          { q: "Why is a 'forever' loop essential when using Sensing blocks like '<key [up arrow] pressed?>'?", ans: "Without a 'forever' loop, the condition is only tested once at the exact instant the Green Flag is clicked, missing any later key presses." },
+          { q: "A student creates a script: [when green flag clicked] -> [say ((answer) + (5))] -> [ask [Type a number] and wait]. Why does it output the wrong answer?", ans: "The 'say' block runs BEFORE the 'ask' block, so it calculates using an old or empty answer. The 'ask' block must come first." }
+        ],
+        matching: {
+          terms: [
+            "1. Program Input",
+            "2. Program Output",
+            "3. answer reporter",
+            "4. Green Operator (+)",
+            "5. forever loop"
+          ],
+          descriptions: [
+            { letter: "A", text: "Holds the most recent text or number typed by the user" },
+            { letter: "B", text: "Continuously checks for key presses or user inputs while running" },
+            { letter: "C", text: "User actions like key presses, taps, or typed answers" },
+            { letter: "D", text: "Adds two numeric values together inside a script" },
+            { letter: "E", text: "Visual speech bubbles, sprite movement, or audio played back" }
+          ],
+          answers: ["1-C", "2-E", "3-A", "4-D", "5-B"]
+        },
+        vocab: [
+          { term: "Program Input", def: "Data or control signals sent into a program by a user (keys, clicks, typed text)." },
+          { term: "Program Output", def: "Visual, movement, or audio responses produced by a running program." },
+          { term: "Sensing Block", def: "A light-blue Scratch block that detects inputs, key presses, or collisions." },
+          { term: "answer Block", def: "A built-in reporter block storing the text entered into the last 'ask' prompt." },
+          { term: "Operator Block", def: "A green Scratch block that performs math calculations or text operations." },
+          { term: "Controller", def: "A script that maps keyboard keys or mouse actions to sprite movements." },
+          { term: "Algorithm Plan", def: "An ordered step-by-step outline written before building the code." },
+          { term: "Forever Loop", def: "A continuous repetition block used to monitor inputs non-stop." },
+          { term: "Execution Flow", def: "The path and order in which a computer processes program instructions." },
+          { term: "Syntax / Logic Bug", def: "An error in block order or operator choice that causes incorrect output." }
+        ]
+      },
+
+      // ==================== 6. GRADE 3 UNIT 4 ====================
+      {
+        id: "g3-u4",
+        grade: 3,
+        unit: 4,
+        accent: "indigo",
+        bookRef: "Oxford International Primary Computing Student Book 3 • Unit 4",
+        title: "Unit 4: Programming – The Drawing Bug",
+        mcq: [
+          { q: "Where do you find the 'pen down', 'pen up', and 'erase all' blocks in Scratch 3?", opts: ["By clicking the 'Add Extension' button and selecting Pen", "Inside the Sound category", "Inside the Variables category", "Inside the Backdrop editor"], ans: "A" },
+          { q: "Which Pen block makes the Drawing Bug leave a colored line trail behind it as it moves?", opts: ["pen down", "pen up", "erase all", "stamp"], ans: "A" },
+          { q: "What does the 'pen up' block do when the Drawing Bug moves to a new spot on the stage?", opts: ["It stops drawing so the sprite moves without leaving a line", "It makes the line thicker", "It erases the whole screen", "It turns the sprite 90 degrees"], ans: "A" },
+          { q: "Which block clears all previous drawings from the Stage before starting a new shape?", opts: ["erase all", "pen down", "set pen size to (5)", "next costume"], ans: "A" },
+          { q: "How can you make the lines drawn by the Drawing Bug thicker and bolder?", opts: ["Use 'set pen size to (5)' or 'change pen size by (2)'", "Use 'move (100) steps'", "Use 'turn (90) degrees'", "Use 'pen up'"], ans: "A" },
+          { q: "In Scratch, if you change 'move (50) steps' to 'move (120) steps', what changes about the line drawn?", opts: ["The line becomes longer", "The line becomes thicker", "The line changes from red to blue", "The sprite turns upside down"], ans: "A" },
+          { q: "How many degrees must the Drawing Bug turn at each corner to draw a regular square?", opts: ["90 degrees", "45 degrees", "180 degrees", "360 degrees"], ans: "A" },
+          { q: "If the Drawing Bug is facing 90° (Right) and runs 'turn right (180) degrees', which direction is it facing now?", opts: ["-90° (Left — the exact opposite direction)", "0° (Up)", "90° (Right)", "45° (Diagonal)"], ans: "A" },
+          { q: "Which script draws a complete square with side length 80 steps?", opts: ["repeat (4) [move (80) steps, turn right (90) degrees]", "repeat (3) [move (80) steps, turn right (90) degrees]", "repeat (4) [move (80) steps]", "repeat (4) [turn right (90) degrees]"], ans: "A" },
+          { q: "A student wants to draw a triangle (3 equal sides) using 'repeat (3)', but the shape does not close properly when they use 'turn (90) degrees'. What angle should they use instead?", opts: ["120 degrees (since 3 × 120° = 360°)", "90 degrees", "180 degrees", "10 degrees"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain the difference between 'pen down' and 'pen up' when programming the Drawing Bug.", ans: "'pen down' makes the sprite draw a line wherever it moves, while 'pen up' lifts the pen so the sprite can move across the stage without drawing." },
+          { q: "How do 'number values' inside Motion blocks control the size and angles of a geometric pattern?", ans: "The number in 'move ( ) steps' sets the side length of lines, and the number in 'turn ( ) degrees' sets the corner angles." },
+          { q: "Write the Scratch blocks needed to reset the stage and draw a blue line 100 steps long with pen size 4.", ans: "erase all ➔ set pen color to [blue] ➔ set pen size to (4) ➔ pen down ➔ move (100) steps." },
+          { q: "Why does a full rotation around any closed polygon (square, triangle, hexagon) always add up to 360 degrees?", ans: "Because the sprite must turn a complete circle (360°) to return to its original starting direction." },
+          { q: "Debug this script meant to draw a square: [pen down] -> [repeat (4): move (60) steps]. Why does it only draw one straight line?", ans: "There is no 'turn right (90) degrees' block inside the repeat loop, so the sprite moves straight 240 steps without turning corners." }
+        ],
+        matching: {
+          terms: [
+            "1. pen down",
+            "2. pen up",
+            "3. erase all",
+            "4. set pen size to ( )",
+            "5. turn right (90) degrees"
+          ],
+          descriptions: [
+            { letter: "A", text: "Clears all drawn lines off the Stage" },
+            { letter: "B", text: "Rotates the sprite to form a right-angle square corner" },
+            { letter: "C", text: "Lowers the pen so sprite movement leaves a visible trail" },
+            { letter: "D", text: "Controls the thickness of the drawn line" },
+            { letter: "E", text: "Lifts the pen so the sprite moves without drawing" }
+          ],
+          answers: ["1-C", "2-E", "3-A", "4-D", "5-B"]
+        },
+        vocab: [
+          { term: "Pen Extension", def: "An add-on Scratch block category that lets sprites draw lines and patterns." },
+          { term: "pen down", def: "A block command that causes a sprite to draw a trail as it moves." },
+          { term: "pen up", def: "A block command that stops a sprite from leaving a trail when moving." },
+          { term: "erase all", def: "A Pen block that wipes all existing pen drawings from the stage." },
+          { term: "Pen Size", def: "The thickness (in pixels) of the line drawn by a sprite." },
+          { term: "Pen Color", def: "The hue or shade chosen for the sprite's drawing trail." },
+          { term: "Steps", def: "The unit of distance a sprite moves forward across the stage." },
+          { term: "Degrees", def: "The unit used to measure turn angles (e.g., 90°, 120°, 180°)." },
+          { term: "Polygon", def: "A closed 2D shape with straight sides such as a triangle or square." },
+          { term: "Debugging", def: "Testing a drawing script and correcting step or angle values to fix shapes." }
+        ]
+      },
+
+      // ==================== 7. GRADE 4 UNIT 3 ====================
+      {
+        id: "g4-u3",
+        grade: 4,
+        unit: 3,
+        accent: "violet",
+        bookRef: "Oxford International Primary Computing Student Book 4 • Unit 3",
+        title: "Unit 3: Computational Thinking – Making a Quiz Program",
+        mcq: [
+          { q: "What is the first step when planning an interactive Quiz Program?", opts: ["Writing an algorithm listing the questions, expected answers, and score rules", "Deleting all sprites", "Turning off the monitor", "Drawing random circles"], ans: "A" },
+          { q: "Which block displays a quiz question on screen and pauses until the player types an answer?", opts: ["ask [What is the capital of France?] and wait", "say [Paris] for (2) seconds", "broadcast [Win]", "next backdrop"], ans: "A" },
+          { q: "Which block holds the player's typed reply right after an 'ask... and wait' block runs?", opts: ["answer (light-blue Sensing reporter)", "timer", "x position", "costume #"], ans: "A" },
+          { q: "Why is an 'if... then... else' block better than a plain 'if... then' block for checking quiz answers?", opts: ["Because 'else' lets the program give 'Incorrect, try again!' feedback when the answer is wrong", "Because 'else' deletes the score", "Because 'if... then' cannot check text", "Because 'else' skips the question"], ans: "A" },
+          { q: "Which condition correctly checks if the player typed 'Tokyo' for Question 1?", opts: ["<(answer) = [Tokyo]>", "<(answer) > [Tokyo]>", "<touching [Tokyo]?>", "<key [Tokyo] pressed?>"], ans: "A" },
+          { q: "What should happen to the `Score` variable when the Green Flag is clicked at the start of the quiz?", opts: ["set [Score v] to (0)", "change [Score v] by (10)", "hide variable [Score v]", "set [Score v] to [answer]"], ans: "A" },
+          { q: "Inside the TRUE branch of 'if <(answer) = [12]> then', which block awards 1 point?", opts: ["change [Score v] by (1)", "set [Score v] to (1)", "set [Score v] to (0)", "change [Score v] by (-1)"], ans: "A" },
+          { q: "Which green Operator block combines 'Well done, ' with the player's stored `Name` variable?", opts: ["join [Well done, ] (Name)", "(Name) + [Well done]", "letter (1) of (Name)", "length of (Name)"], ans: "A" },
+          { q: "What will `say (join [Your final score is: ] (Score))` display if `Score` equals 4?", opts: ["Your final score is: 4", "Your final score is: Score", "4", "join 4"], ans: "A" },
+          { q: "During quiz testing, typing 'paris' when the condition checks `<(answer) = [Paris]>` still works in Scratch because:", opts: ["Scratch text equality `=` is case-insensitive, though extra spaces will fail", "Scratch ignores all letters", "Scratch converts words to numbers", "It never works"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Describe the role of the `ask [ ] and wait` block and the `answer` block in a Scratch quiz.", ans: "`ask [ ] and wait` shows the question prompt and waits for keyboard entry; `answer` temporarily stores whatever the user typed so it can be checked." },
+          { q: "Explain how `if... then... else` selection processes a player's quiz answer.", ans: "It tests whether `answer` matches the correct answer: if True, the `then` branch runs (adds points and says 'Correct!'); if False, the `else` branch runs (says 'Wrong!')." },
+          { q: "Why must we initialize `set [Score v] to (0)` before Question 1 begins?", ans: "To clear any points earned in a previous playthrough so the new quiz starts at zero." },
+          { q: "Write an example of a `join` block expression that outputs a personalized end-of-quiz message using variables `PlayerName` and `Score`.", ans: "`say (join (join [Great job ] (PlayerName)) (join [! You scored: ] (Score)))`" },
+          { q: "Debug this quiz bug: A quiz has 5 questions, and the player gets all 5 right, but `Score` says `1` at the end because the student used `set [Score v] to (1)` on every question. How do you fix it?", ans: "Replace `set [Score v] to (1)` on each question with `change [Score v] by (1)` so points add up." }
+        ],
+        matching: {
+          terms: [
+            "1. ask [ ] and wait",
+            "2. answer block",
+            "3. if... then... else",
+            "4. change [Score v] by (1)",
+            "5. join [ ] [ ]"
+          ],
+          descriptions: [
+            { letter: "A", text: "Increases the player's current points by 1 when an answer is correct" },
+            { letter: "B", text: "Pauses the quiz and opens an input box for the player's reply" },
+            { letter: "C", text: "Combines two pieces of text or variables into one output sentence" },
+            { letter: "D", text: "Chooses between 'Correct' and 'Incorrect' branches based on a test" },
+            { letter: "E", text: "Stores the player's most recently typed response" }
+          ],
+          answers: ["1-B", "2-E", "3-D", "4-A", "5-C"]
+        },
+        vocab: [
+          { term: "Quiz Algorithm", def: "The planned sequence of questions, answer checks, and scoring rules." },
+          { term: "ask and wait", def: "A Sensing block that prompts the user for text input and pauses until Enter is pressed." },
+          { term: "answer Reporter", def: "A variable-like block containing the user's latest typed response." },
+          { term: "Selection", def: "Using conditional statements to choose which code path executes." },
+          { term: "if–then–else", def: "A two-way decision block running one branch if true and another if false." },
+          { term: "Comparison Operator (=)", def: "A green block that tests whether two values or strings are equal." },
+          { term: "Score Variable", def: "A named memory variable that tracks points earned during the quiz." },
+          { term: "Increment", def: "Increasing a variable's value by a fixed amount (e.g., +1)." },
+          { term: "join Operator", def: "A green string block that links text and variables together for output." },
+          { term: "Personalized Feedback", def: "Custom output messages that include the player's name or final score." }
+        ]
+      },
+
+      // ==================== 8. GRADE 4 UNIT 4 ====================
+      {
+        id: "g4-u4",
+        grade: 4,
+        unit: 4,
+        accent: "violet",
+        bookRef: "Oxford International Primary Computing Student Book 4 • Unit 4",
+        title: "Unit 4: Programming – Make a Game",
+        mcq: [
+          { q: "Why is defining clear game rules (win condition, lose condition, controls) important before coding?", opts: ["It guides which sprites, variables, and collision checks you need to program", "It deletes the Scratch account", "It turns off sound effects", "It locks the stage size"], ans: "A" },
+          { q: "Which combination of blocks smoothly moves a player sprite up when the Up Arrow key is held down?", opts: ["forever [if <key [up arrow] pressed?> then change y by (5)]", "when green flag clicked [say Up]", "when space pressed [hide]", "repeat (1) [turn 15 degrees]"], ans: "A" },
+          { q: "In an underwater Scratch game, which three variables are commonly used to track gameplay?", opts: ["Score, Lives, and Timer", "Font, Margin, and Page", "Width, Length, and Depth", "Volume, Bass, and Treble"], ans: "A" },
+          { q: "How do you program a countdown `Timer` starting at 30 seconds?", opts: ["set [Timer v] to (30), then repeat until <(Timer) = (0)> [wait (1) secs, change [Timer v] by (-1)]", "set [Timer v] to (0), change [Timer v] by (30)", "forever [change [Timer v] by (100)]", "say [30]"], ans: "A" },
+          { q: "Which Sensing block checks if the Crab sprite collides with the Starfish sprite?", opts: ["<touching [Starfish v]?>", "<distance to [mouse-pointer]>", "<key [space] pressed?>", "<mouse down?>"], ans: "A" },
+          { q: "What should happen when the player sprite touches an enemy hazard in a game with 3 lives?", opts: ["change [Lives v] by (-1) and return player to safe start position", "change [Lives v] by (+5)", "set [Score v] to (1000)", "delete the background"], ans: "A" },
+          { q: "What is the purpose of the `broadcast [Game Over v]` block?", opts: ["It sends a signal to all sprites so they can stop moving and show the Game Over screen", "It prints the code on paper", "It opens a web browser", "It increases sprite size"], ans: "A" },
+          { q: "Which hat block allows the Stage or a 'Game Over' banner sprite to react when `broadcast [Game Over v]` is sent?", opts: ["when I receive [Game Over v]", "when green flag clicked", "when backdrop switches to [Woods]", "when loudness > 10"], ans: "A" },
+          { q: "Why should you always `show` the player sprite and collectibles under `when green flag clicked`?", opts: ["Because if they were hidden at the end of the previous game, they stay invisible until shown again", "To make them spin faster", "To turn off variables", "To delete costumes"], ans: "A" },
+          { q: "During playtesting, touching a gold coin adds +50 points instead of +1 because the coin stays touching the player for many frames. How do you fix this?", opts: ["Add `hide` (or `go to random position`) right after `change [Score v] by (1)` inside the collision check", "Remove the `forever` loop", "Delete the `Score` variable", "Turn off the monitor"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "List the three core initialization steps that should happen under `when green flag clicked` when starting a multi-sprite Scratch game.", ans: "1. Reset variables (e.g., Score = 0, Lives = 3, Timer = 30). 2. Move sprites to their starting X/Y coordinates. 3. Ensure sprites are visible (`show`) and set the starting backdrop." },
+          { q: "Explain how collision detection works between a player sprite and an enemy sprite using Sensing blocks.", ans: "Inside a `forever` loop, an `if <touching [Enemy v]?> then` block continuously checks if their costumes overlap; when true, it deducts a life or triggers Game Over." },
+          { q: "How do `broadcast` and `when I receive` blocks coordinate a 'Game Over' or 'You Win' state across multiple sprites?", ans: "When the win/lose condition is met, one script broadcasts a message (e.g., 'Game Over'), and every other sprite has a `when I receive [Game Over v]` script to hide and switch the backdrop." },
+          { q: "Describe how to build a working 60-second countdown timer in Scratch.", ans: "Set `Timer` to 60 at start, then use `repeat until <(Timer) = (0)>` containing `wait (1) seconds` and `change [Timer v] by (-1)`, followed by `broadcast [Game Over v]`." },
+          { q: "What is playtesting, and name two common bugs you look for when playtesting a classmate's Scratch game?", ans: "Playtesting is playing a game to test its rules and mechanics. Common bugs include sprites staying hidden on restart, score counting multiple times on one touch, or keys moving the wrong direction." }
+        ],
+        matching: {
+          terms: [
+            "1. <touching [Sprite]?>",
+            "2. broadcast [Game Over]",
+            "3. when I receive [ ]",
+            "4. Lives variable",
+            "5. Playtesting"
+          ],
+          descriptions: [
+            { letter: "A", text: "Tracks remaining player chances before the game ends" },
+            { letter: "B", text: "Sends a global signal to trigger win or lose screens across sprites" },
+            { letter: "C", text: "Sensing block that detects when two sprites collide on stage" },
+            { letter: "D", text: "Testing gameplay to find and fix movement, scoring, or collision bugs" },
+            { letter: "E", text: "Hat block that runs code when a matching broadcast message arrives" }
+          ],
+          answers: ["1-C", "2-B", "3-E", "4-A", "5-D"]
+        },
+        vocab: [
+          { term: "Game Rules", def: "The goals, controls, scoring, and win/lose conditions of a game." },
+          { term: "Multi-Sprite", def: "A Scratch project where several independent characters interact on stage." },
+          { term: "Collision Detection", def: "Using Sensing blocks to check when two sprites or colors touch." },
+          { term: "Lives", def: "A variable counting how many mistakes a player can make before Game Over." },
+          { term: "Timer", def: "A variable that counts seconds up or down during gameplay." },
+          { term: "Broadcast", def: "A message sent across all sprites and the stage to coordinate events." },
+          { term: "when I receive", def: "An Event hat block triggered whenever a specific broadcast is sent." },
+          { term: "Win State", def: "The condition (such as reaching a target score) that wins the game." },
+          { term: "Game Over State", def: "The condition (Lives = 0 or Timer = 0) that ends the game." },
+          { term: "Playtesting", def: "Trying out a game systematically to uncover bugs and improve controls." }
+        ]
+      },
+
+      // ==================== 9. GRADE 6 UNIT 3 ====================
+      {
+        id: "g6-u3",
+        grade: 6,
+        unit: 3,
+        accent: "blue",
+        bookRef: "Oxford International Primary Computing Student Book 6 • Unit 3",
+        title: "Unit 3: Computational Thinking – Algorithms and Programs",
+        mcq: [
+          { q: "Why do programmers simplify a complex problem into clear inputs, processes, and outputs before coding?", opts: ["To design a logical, error-free algorithm plan that translates cleanly into blocks", "To avoid using variables", "To make the screen larger", "To delete the stage"], ans: "A" },
+          { q: "In Scratch (Unit 3.1), which block category produces visual speech bubbles or costume changes as program outputs?", opts: ["Purple Looks blocks", "Light-blue Sensing blocks", "Orange Control blocks", "Green Operators"], ans: "A" },
+          { q: "In Unit 3.2, what happens on the Scratch stage when `ask [enter a number] and wait` executes?", opts: ["An input text box appears at the bottom of the stage and the script pauses until the user submits a value", "The sprite immediately disappears", "The computer shuts down", "A random number is chosen automatically"], ans: "A" },
+          { q: "How does a program turn a user's input into a stored value that can be used later in calculations?", opts: ["By assigning `answer` into a custom variable such as `set [total v] to (answer)`", "By clicking the Red Stop sign", "By changing the backdrop", "By using `pen up`"], ans: "A" },
+          { q: "In Unit 3.4, which block updates a running `total` variable when the user types a new number?", opts: ["set [total v] to ((total) + (answer))", "set [total v] to (0)", "say [total]", "ask [total] and wait"], ans: "A" },
+          { q: "What color are the `+` and `join` operator blocks used to calculate and format the output in Unit 3.5?", opts: ["Green", "Blue", "Orange", "Purple"], ans: "A" },
+          { q: "What will `say (join [the total is ] (total))` display when `total` holds the value `17`?", opts: ["the total is 17", "the total is total", "17", "join the total is 17"], ans: "A" },
+          { q: "In Unit 3.6 ('Input forever'), why do we wrap `ask`, `set total`, and `say` inside a `forever` loop?", opts: ["So the program continuously accepts new numbers and keeps adding them to the running total", "So it only runs one time", "So `total` resets to zero every second", "So the user cannot type anything"], ans: "A" },
+          { q: "Where must `set [total v] to (0)` be placed when using a `forever` loop to calculate a running total?", opts: ["ABOVE (outside) the `forever` loop so it initializes once at the start", "INSIDE the `forever` loop right above `ask`", "At the very bottom after the loop", "Nowhere; variables start at 100"], ans: "A" },
+          { q: "A student adapts the program (Extra Challenge) so the user enters TWO values per cycle and both are added to `total`. Which block sequence is needed?", opts: ["ask [Number 1] and wait ➔ set total to (total + answer) ➔ ask [Number 2] and wait ➔ set total to (total + answer)", "ask [Number 1] ➔ ask [Number 2] ➔ set total to (answer)", "set total to (0) twice", "say (answer) twice"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Write out the 4-line algorithm from Unit 3.5 ('Create an algorithm') for a running-total program.", ans: "1. Set total to 0. 2. Input a number. 3. Add number to total to give the new total. 4. Output the total." },
+          { q: "Identify the two green Operator blocks used in the Unit 3.5 running-total Scratch script and explain what each does.", ans: "1. The `+` (addition) operator adds `total` and `answer` together. 2. The `join` operator combines the text `'the total is '` with the numeric `total` variable." },
+          { q: "Explain the difference between the built-in `answer` block and a custom variable like `total`.", ans: "`answer` is automatically overwritten every time a new `ask` block runs, whereas a custom variable like `total` keeps its accumulated value until your code changes it." },
+          { q: "Why does wrapping the input and calculation blocks inside a `forever` loop make the program more useful in Unit 3.6?", ans: "It transforms a single-use calculator into a continuous program that keeps asking for numbers and updating the running total indefinitely." },
+          { q: "Debug this error: A student puts `set [total v] to (0)` INSIDE the `forever` loop. They enter `4` and then `6`, expecting `10`, but Scratch outputs `6`. Explain why and how to fix it.", ans: "Because `total` resets to 0 on every loop repetition, erasing the `4`. Fix it by moving `set [total v] to (0)` outside and above the `forever` loop." }
+        ],
+        matching: {
+          terms: [
+            "1. Program Output (3.1)",
+            "2. Program Input (3.2)",
+            "3. Variable `total` (3.3)",
+            "4. Green `+` Operator (3.4)",
+            "5. `forever` Loop (3.6)"
+          ],
+          descriptions: [
+            { letter: "A", text: "Adds the user's `answer` to the existing `total` value" },
+            { letter: "B", text: "Continuously repeats input, calculation, and output steps" },
+            { letter: "C", text: "Displays results on stage using purple `say` speech bubbles" },
+            { letter: "D", text: "Named storage location holding the accumulated sum" },
+            { letter: "E", text: "Captures user-typed data via `ask [ ] and wait`" }
+          ],
+          answers: ["1-C", "2-E", "3-D", "4-A", "5-B"]
+        },
+        vocab: [
+          { term: "Algorithm", def: "A clear, step-by-step plan written to solve a problem before coding." },
+          { term: "Program Output", def: "Information displayed or played by a program, such as `say` speech bubbles." },
+          { term: "Program Input", def: "Data entered into a running program by a user via `ask` prompts or keys." },
+          { term: "answer", def: "The light-blue Sensing reporter block holding the latest user input." },
+          { term: "Variable", def: "A named memory slot (such as `total`) whose stored value can change." },
+          { term: "Initialization", def: "Setting a variable's starting value (e.g., `set total to 0`) before a loop." },
+          { term: "Math Operator (+)", def: "A green block that adds two numbers or variables together." },
+          { term: "join Operator", def: "A green text block that combines strings and variable values into one message." },
+          { term: "Forever Loop", def: "An orange Control block that repeats enclosed instructions continuously." },
+          { term: "Continuous Monitoring", def: "Using a loop so a program constantly listens for and processes new inputs." }
+        ]
+      },
+
+      // ==================== 10. GRADE 6 UNIT 4 ====================
+      {
+        id: "g6-u4",
+        grade: 6,
+        unit: 4,
+        accent: "blue",
+        bookRef: "Oxford International Primary Computing Student Book 6 • Unit 4",
+        title: "Unit 4: Programming – The Frog Maze",
+        mcq: [
+          { q: "On the Scratch coordinate grid in The Frog Maze, what are the center coordinates of the stage?", opts: ["X: 0, Y: 0", "X: 240, Y: 180", "X: -240, Y: -180", "X: 100, Y: 100"], ans: "A" },
+          { q: "Which coordinate change moves the Frog sprite UPWARD through a vertical maze corridor?", opts: ["change y by (10)", "change x by (10)", "change y by (-10)", "change x by (-10)"], ans: "A" },
+          { q: "Why must we reduce the Frog sprite's Size (e.g., `set size to (50) %`) at the start of The Frog Maze?", opts: ["So the Frog fits cleanly inside narrow maze paths without accidentally touching wall colors", "To make the Frog invisible", "To speed up the Snake", "To change the maze color"], ans: "A" },
+          { q: "Which conditional loop does the Snake use to keep patrolling until it catches the Frog?", opts: ["repeat until <touching [Frog v]?>", "repeat (1)", "forever [stop all]", "wait until <mouse down?>"], ans: "A" },
+          { q: "In Unit 4.2, what happens immediately after the Snake's `repeat until <touching [Frog v]?>` loop finishes?", opts: ["The Snake says 'caught you!' for 2 seconds and runs `stop [all v]`", "The Frog wins the birthday gift", "The Snake shrinks to 10%", "The score increases by 50"], ans: "A" },
+          { q: "How does the Extra Challenge in Unit 4.2 make the Snake hazard jump unpredictably around the stage?", opts: ["Using `wait (2) seconds` and `go to x: (pick random (-240) to (240)) y: (pick random (-180) to (180))`", "Using `next costume`", "Using `pen down`", "Using `say Hello`"], ans: "A" },
+          { q: "How does The Frog Maze detect if the Frog bumps into a dark maze wall barrier?", opts: ["Using `if <touching color [wall color]?> then` inside the movement check", "Using `ask [Did you hit a wall?] and wait`", "Using `change volume by (-10)`", "Using `next backdrop`"], ans: "A" },
+          { q: "What is a 'module' (My Blocks custom block) used for in The Frog Maze (Unit 4)?", opts: ["To group useful commands (like `startup`, `movement`, `endgame`) so scripts are shorter and easier to read", "To delete sprites", "To change the computer's Wi-Fi", "To draw backgrounds"], ans: "A" },
+          { q: "What is the win objective for the Frog in The Frog Maze?", opts: ["Navigating past the walls and Snake to touch the Birthday Gift sprite", "Touching the Snake 3 times", "Staying at X: 0, Y: 0 forever", "Touching every blue wall"], ans: "A" },
+          { q: "During testing, the Frog walks straight through the maze walls without stopping. What is the most likely bug?", opts: ["The color selected inside `<touching color [ ]?>` does not match the exact wall color on the maze backdrop", "The Gift sprite is too big", "The Snake is hidden", "The speakers are muted"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain how the X and Y axes work on the Scratch stage (give the minimum and maximum values for both X and Y).", ans: "X controls horizontal position from -240 (left edge) to +240 (right edge). Y controls vertical position from -180 (bottom edge) to +180 (top edge), with (0, 0) at the center." },
+          { q: "Describe the Snake's conditional loop script in Unit 4.2, including what happens when the loop condition becomes True.", ans: "The Snake runs `repeat until <touching [Frog v]?> [move 10 steps, if on edge, bounce]`. When it touches the Frog (True), the loop exits, the Snake says `'caught you!'` for 2 seconds, and `stop [all v]` ends the game." },
+          { q: "How does `<touching color [ ]?>` prevent the Frog from cheating by walking across maze walls?", ans: "Whenever the Frog moves and touches the wall color, an `if <touching color [ ]?>` check triggers and bounces the Frog back (or sends it back to the starting X/Y coordinates)." },
+          { q: "Explain what custom modules (`startup`, `movement`, `endgame`) are in Unit 4 and give two reasons why programmers use them.", ans: "A module is a custom block storing a group of related commands. They make the main script much shorter/easier to read and allow code to be debugged or reused easily." },
+          { q: "Debug this Frog Maze issue: When the player clicks the Green Flag for a second round, the backdrop is still stuck on the 'Party' win screen instead of the maze. How do you fix it?", ans: "Add `switch backdrop to [Maze/Woods v]` at the very top of the `when green flag clicked` (or `startup` module) script." }
+        ],
+        matching: {
+          terms: [
+            "1. go to x: ( ) y: ( )",
+            "2. repeat until <touching [Frog]?>",
+            "3. pick random (-240) to (240)",
+            "4. <touching color [ ]?>",
+            "5. Custom Module (My Blocks)"
+          ],
+          descriptions: [
+            { letter: "A", text: "Generates an unpredictable X coordinate for obstacle jumps" },
+            { letter: "B", text: "Places a sprite at its exact starting coordinates on the stage" },
+            { letter: "C", text: "Detects when the Frog collides with a maze wall barrier" },
+            { letter: "D", text: "Stores grouped commands like `startup` or `movement` to simplify scripts" },
+            { letter: "E", text: "Conditional loop that keeps the Snake moving until it catches the Frog" }
+          ],
+          answers: ["1-B", "2-E", "3-A", "4-C", "5-D"]
+        },
+        vocab: [
+          { term: "Coordinate Grid", def: "The Scratch stage X (-240 to 240) and Y (-180 to 180) positioning system." },
+          { term: "Sprite Size", def: "The percentage scale of a sprite adjusted so it fits inside maze corridors." },
+          { term: "Conditional Loop", def: "A `repeat until < >` loop that runs until a specific test becomes true." },
+          { term: "touching [Sprite]?", def: "A Sensing block that checks whether two sprites overlap on stage." },
+          { term: "stop [all v]", def: "A Control block that immediately halts all running scripts in the project." },
+          { term: "pick random", def: "A green Operator block that generates a random integer within a given range." },
+          { term: "touching color?", def: "A Sensing block that checks if a sprite is touching a specific stage color." },
+          { term: "Wall Barrier", def: "The colored maze lines that block the Frog's path." },
+          { term: "Module", def: "A custom block (`My Blocks`) that packages multiple commands under one name." },
+          { term: "Win Objective", def: "Reaching and touching the Birthday Gift sprite to trigger the victory sequence." }
+        ]
+      },
+
+      // ==================== 11. GRADE 8 UNIT 3 ====================
+      {
+        id: "g8-u3",
+        grade: 8,
+        unit: 3,
+        accent: "purple",
+        bookRef: "Oxford International Lower Secondary Computing Student Book 8 • Unit 3",
+        title: "Unit 3: Computational Thinking – Team Manager",
+        mcq: [
+          { q: "Which Python statement creates an empty list called `teamlist` in the Team Manager project?", opts: ["teamlist = []", "teamlist = ()", "teamlist = {}", "list teamlist = 0"], ans: "A" },
+          { q: "In Python, what is the index number of the FIRST element in `teamlist = ['Ali', 'Maya', 'Leo']`?", opts: ["0", "1", "-1", "3"], ans: "A" },
+          { q: "Given `teamlist = ['Ali', 'Maya', 'Leo', 'Zara']`, what does `print(teamlist[2])` output?", opts: ["Leo", "Maya", "Zara", "Ali"], ans: "A" },
+          { q: "Which Python list method adds a new player name to the END of `teamlist`?", opts: ["teamlist.append(name)", "teamlist.add(name)", "teamlist.push(name)", "append(teamlist, name)"], ans: "A" },
+          { q: "How do you overwrite index `1` of `teamlist` with the new name `'Noah'`?", opts: ["teamlist[1] = 'Noah'", "teamlist.edit(1, 'Noah')", "teamlist(1) == 'Noah'", "replace teamlist[1] 'Noah'"], ans: "A" },
+          { q: "Which Python statement removes the element at index `0` from `teamlist`?", opts: ["del teamlist[0]", "delete teamlist(0)", "teamlist.erase[0]", "remove.teamlist(0)"], ans: "A" },
+          { q: "Why is `for i in range(len(teamlist)):` used to traverse and print the team list?", opts: ["`len(teamlist)` dynamically adjusts to the current number of players so every item is visited safely", "It sorts the list in reverse order", "It deletes empty strings", "It converts strings to floats"], ans: "A" },
+          { q: "Which loop structure keeps displaying the Team Manager menu until the user enters `'0'` to exit?", opts: ["while choice != '0':", "for choice in '0':", "if choice == '0':", "repeat until choice = 0:"], ans: "A" },
+          { q: "How does the Team Manager program block bad menu input (such as typing `'9'` when options are `0–4`)?", opts: ["By placing a final `else:` branch that prints an 'Invalid choice' warning", "By crashing with a SyntaxError", "By deleting the list", "By ignoring `if` statements"], ans: "A" },
+          { q: "What runtime exception occurs in Python if a user tries to access or delete `teamlist[5]` when `len(teamlist)` is `3`?", opts: ["IndexError: list index out of range", "ZeroDivisionError", "SyntaxError", "FileNotFoundError"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain zero-based indexing in Python lists using `players = ['Sam', 'Kira', 'Tariq']` as an example.", ans: "Python counts list positions starting at 0 rather than 1, so `'Sam'` is at index 0, `'Kira'` is at index 1, and `'Tariq'` is at index 2." },
+          { q: "Compare how `del teamlist[2]` and `teamlist.remove('Leo')` delete items from a Python list.", ans: "`del teamlist[2]` deletes the element at a specific numeric index position (index 2), whereas `teamlist.remove('Leo')` searches for and deletes the first matching value `'Leo'`." },
+          { q: "Write a 3-line Python loop that traverses `teamlist` and prints each player's index number alongside their name.", ans: "`for i in range(len(teamlist)):`\n`    print(i, teamlist[i])`" },
+          { q: "Why is input validation necessary before running `del teamlist[index]` in a menu-driven program?", ans: "If the user enters a negative number or an index `>= len(teamlist)`, Python raises an `IndexError` and crashes. Checking `if 0 <= index < len(teamlist):` prevents this crash." },
+          { q: "Debug this menu loop:\n`choice = '0'`\n`while choice != '0':`\n`    choice = input('Enter choice: ')`\nWhy does the menu never appear on screen?", ans: "`choice` is initialized to `'0'`, so the condition `while choice != '0':` is immediately False on the first check. Initialize `choice = ''` instead." }
+        ],
+        matching: {
+          terms: [
+            "1. teamlist = []",
+            "2. teamlist.append(x)",
+            "3. del teamlist[i]",
+            "4. len(teamlist)",
+            "5. while choice != '0':"
+          ],
+          descriptions: [
+            { letter: "A", text: "Returns the total number of elements currently stored in the list" },
+            { letter: "B", text: "Initializes an empty Python list data structure" },
+            { letter: "C", text: "Condition-controlled loop that keeps the text menu running until exit" },
+            { letter: "D", text: "Adds a new item `x` to the end of the list" },
+            { letter: "E", text: "Removes the element at index `i` and shifts remaining items left" }
+          ],
+          answers: ["1-B", "2-D", "3-E", "4-A", "5-C"]
+        },
+        vocab: [
+          { term: "List", def: "An ordered, changeable Python collection written with square brackets `[]`." },
+          { term: "Zero-Based Index", def: "Numbering list positions starting at `0` for the first element." },
+          { term: ".append()", def: "A list method that adds a new element to the end of a list." },
+          { term: "Element", def: "An individual value or item stored inside a list." },
+          { term: "del Statement", def: "A Python command used to remove an element at a given list index." },
+          { term: ".remove()", def: "A list method that deletes the first occurrence of a specified value." },
+          { term: "len()", def: "A built-in Python function returning the number of items in a list." },
+          { term: "Traversal", def: "Visiting every element in a list one by one, typically using a `for` loop." },
+          { term: "while Loop", def: "A condition-controlled loop that repeats while a condition remains True." },
+          { term: "Input Validation", def: "Checking user input with `if/elif/else` to reject invalid or out-of-range values." }
+        ]
+      },
+
+      // ==================== 12. GRADE 8 UNIT 4 ====================
+      {
+        id: "g8-u4",
+        grade: 8,
+        unit: 4,
+        accent: "purple",
+        bookRef: "Oxford International Lower Secondary Computing Student Book 8 • Unit 4",
+        title: "Unit 4: Programming – Atom Finder",
+        mcq: [
+          { q: "Which Python keyword is used to define a reusable procedure header?", opts: ["def", "proc", "function", "module"], ans: "A" },
+          { q: "What is the main advantage of organizing the Atom Finder program into modular procedures?", opts: ["Code is easier to read, debug, and reuse without duplicating blocks", "It forces lists to stay unsorted", "It removes the need for variables", "It disables keyboard input"], ans: "A" },
+          { q: "In `def search_atom(target):`, what is `target` called?", opts: ["A parameter", "A return code", "A syntax error", "A list index"], ans: "A" },
+          { q: "Which Python operator checks whether `'Gold'` exists anywhere inside the list `atoms`?", opts: ["if 'Gold' in atoms:", "if 'Gold' at atoms:", "if atoms.has('Gold'):", "if 'Gold' == atoms:"], ans: "A" },
+          { q: "How does a Linear Search algorithm inspect a list of chemical elements?", opts: ["Sequentially one item at a time starting from index 0 until found or the end is reached", "By jumping straight to the middle element first", "By sorting the list in reverse", "By checking only even indices"], ans: "A" },
+          { q: "Which search algorithm can work properly on an UNSORTED list of elements?", opts: ["Linear Search", "Binary Search", "Neither search algorithm", "Only midpoint search"], ans: "A" },
+          { q: "What strict requirement must a list satisfy BEFORE Binary Search can be used on it?", opts: ["The list must be sorted in ascending (alphabetical or numerical) order", "The list must be shuffled randomly", "The list must contain fewer than 4 elements", "The list must contain no strings"], ans: "A" },
+          { q: "In Python Binary Search, which formula calculates the integer middle index between `low` and `high`?", opts: ["mid = (low + high) // 2", "mid = (low + high) / 2", "mid = high - low", "mid = low * high"], ans: "A" },
+          { q: "During a Binary Search on a sorted list, if `atoms[mid] < target`, how are the search bounds updated?", opts: ["low = mid + 1 (discard the left half including mid)", "high = mid - 1 (discard the right half)", "low = 0", "high = len(atoms)"], ans: "A" },
+          { q: "Why is Binary Search dramatically faster than Linear Search on a sorted list of 1,000 atoms?", opts: ["Binary Search eliminates half of the remaining items on every comparison (at most 10 checks vs. up to 1,000)", "Binary Search checks two items per second", "Linear Search skips the first 500 items", "Binary Search does not use loops"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Explain the difference between defining a procedure (`def show_menu():`) and calling it (`show_menu()`).", ans: "Defining a procedure stores the named block of code in memory without running it; calling the procedure executes the code inside its body." },
+          { q: "Describe step-by-step how Linear Search finds `'Silver'` in an unsorted list `atoms`.", ans: "It starts at index 0 and compares each element `atoms[i]` to `'Silver'` one by one. When `atoms[i] == 'Silver'`, it reports the index; if it reaches the end without a match, it reports not found." },
+          { q: "Why does Binary Search use floor division `// 2` instead of regular division `/ 2` when computing `mid`?", ans: "List indices in Python must be whole integers; `// 2` returns an integer index whereas `/ 2` returns a float (e.g., `3.5`) which causes a `TypeError`." },
+          { q: "Trace Binary Search on `atoms = ['Argon', 'Boron', 'Carbon', 'Gold', 'Helium', 'Iron', 'Neon']` (indices 0–6) when searching for `'Boron'`. State `low`, `high`, and `mid` at each step.", ans: "Step 1: low=0, high=6 -> mid=3 ('Gold'). Since 'Boron' < 'Gold', high becomes 2. Step 2: low=0, high=2 -> mid=1 ('Boron'). Match found at index 1!" },
+          { q: "Debug this Linear Search snippet:\n`for i in range(len(atoms)):`\n`    if atoms[i] == target:`\n`        print('Found')`\n`    else:`\n`        print('Not found')`\nWhy does this print `'Not found'` multiple times even when the atom IS in the list?", ans: "Because the `else:` branch is inside the loop, so it prints `'Not found'` for every non-matching element. Use a boolean `found = False` flag and check `if not found:` after the loop finishes." }
+        ],
+        matching: {
+          terms: [
+            "1. def procedure():",
+            "2. Parameter",
+            "3. in Operator",
+            "4. Linear Search",
+            "5. Binary Search"
+          ],
+          descriptions: [
+            { letter: "A", text: "Halves a sorted list repeatedly using `mid = (low + high) // 2`" },
+            { letter: "B", text: "Scans elements sequentially from index 0 to the end of the list" },
+            { letter: "C", text: "Defines a named, reusable subroutine block in Python" },
+            { letter: "D", text: "Tests membership to see if a target value exists in a collection" },
+            { letter: "E", text: "A variable inside a procedure header that receives an argument value" }
+          ],
+          answers: ["1-C", "2-E", "3-D", "4-B", "5-A"]
+        },
+        vocab: [
+          { term: "Procedure", def: "A named, reusable block of code defined with `def` that performs a task." },
+          { term: "Modular Programming", def: "Dividing a large program into separate, self-contained procedures." },
+          { term: "Header", def: "The first line of a procedure starting with `def`, its name, and parentheses." },
+          { term: "Parameter", def: "A variable listed inside a procedure's parentheses to accept input values." },
+          { term: "Membership Operator (in)", def: "A Python keyword that returns True if an item is present in a list." },
+          { term: "Search Term", def: "The target value or element that a search algorithm is looking for." },
+          { term: "Linear Search", def: "An algorithm that checks every list item in order from start to finish." },
+          { term: "Binary Search", def: "An efficient divide-and-conquer search requiring a pre-sorted list." },
+          { term: "Midpoint (mid)", def: "The middle index `(low + high) // 2` tested during each step of Binary Search." },
+          { term: "Floor Division (//)", def: "Division that rounds down to the nearest whole integer." }
+        ]
+      },
+
+      // ==================== 13. GRADE 9 UNIT 3 ====================
+      {
+        id: "g9-u3",
+        grade: 9,
+        unit: 3,
+        accent: "fuchsia",
+        bookRef: "Oxford International Lower Secondary Computing Student Book 9 • Unit 3",
+        title: "Unit 3: Computational Thinking – Artificial Intelligence",
+        mcq: [
+          { q: "In the Antarctic Base scenario (Unit 3.1), why are automated sensor and AI systems used alongside human scientists?", opts: ["To monitor extreme environments 24/7 and filter corrupted radio interference from valid data", "To replace all scientific research", "To turn off satellite links", "To delete weather logs"], ans: "A" },
+          { q: "What is a 'heuristic' in Artificial Intelligence and problem solving?", opts: ["A practical rule-of-thumb shortcut that finds good solutions quickly on complex problems", "A physical network cable", "A Python syntax error", "A guaranteed exhaustive brute-force proof"], ans: "A" },
+          { q: "Which three core components make up a traditional rule-based Expert System?", opts: ["Knowledge Base, Inference Engine, and User Interface", "CPU, GPU, and Hard Drive", "HTML, CSS, and JavaScript", "Mouse, Keyboard, and Printer"], ans: "A" },
+          { q: "In an Expert System, what is the role of the Inference Engine?", opts: ["It applies logical IF–THEN rules from the Knowledge Base to user inputs to reach a diagnosis or decision", "It stores raw video files", "It cools down the processor", "It prints receipts"], ans: "A" },
+          { q: "How is an automated Decision Tree converted into a runnable Python program?", opts: ["By translating each branching diamond question into nested `if / elif / else` conditional statements", "By using a single `print()` line", "By deleting all variables", "By sorting a list alphabetically"], ans: "A" },
+          { q: "How does Machine Learning differ from traditional rule-based programming?", opts: ["Machine Learning algorithms learn patterns directly from labeled training examples rather than relying solely on hand-coded IF–THEN rules", "Machine Learning never uses data", "Rule-based systems require neural networks", "Machine Learning only works without electricity"], ans: "A" },
+          { q: "What is 'training data' in supervised Machine Learning?", opts: ["A large collection of labeled examples used to teach a model how to classify new inputs", "The power cable of a server", "A blank Python file", "The final exam score"], ans: "A" },
+          { q: "What happens if an AI facial-recognition or wildlife classifier is trained on a biased, unrepresentative dataset?", opts: ["The model develops dataset bias and makes inaccurate or unfair predictions on underrepresented groups", "The model becomes 100% accurate", "The computer runs twice as fast", "Bias has no effect on AI outputs"], ans: "A" },
+          { q: "Why do AI engineers split their dataset into separate 'training data' and 'testing data'?", opts: ["To evaluate how accurately the trained model performs on brand-new, unseen examples", "To delete half the data", "To avoid writing Python code", "To slow down training"], ans: "A" },
+          { q: "Which heuristic rule best helps an Antarctic radio filter separate a valid English message from random static interference?", opts: ["Check if the text contains common vowels and recognizable word lengths rather than random symbols", "Accept every signal longer than 1 character", "Reject all messages containing the letter 'e'", "Delete all incoming transmissions"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Define 'heuristic' and explain why heuristics are useful when solving complex AI or pathfinding problems.", ans: "A heuristic is an experience-based rule of thumb. It narrows down huge search spaces quickly so an AI can make fast, practical decisions without checking every single possibility." },
+          { q: "Describe the function of each of the three parts of an Expert System.", ans: "1. Knowledge Base: stores domain facts and rules. 2. Inference Engine: applies logic to match inputs against rules. 3. User Interface: asks questions and presents advice to the user." },
+          { q: "Explain how a visual Decision Tree flowchart translates into Python code.", ans: "Each decision node becomes an `if` or `elif` condition, each branch represents True/False outcomes, and each leaf node becomes a `return` or `print()` classification." },
+          { q: "Compare rule-based Expert Systems with Machine Learning models.", ans: "Expert Systems rely on explicit rules written by human specialists, whereas Machine Learning models infer their own decision patterns automatically from large training datasets." },
+          { q: "Give an example of dataset bias in Machine Learning and explain how developers can reduce it.", ans: "If a medical or wildlife AI is trained mostly on images from one region or lighting condition, it fails on others. Developers reduce bias by collecting diverse, balanced, well-labeled training datasets." }
+        ],
+        matching: {
+          terms: [
+            "1. Heuristic",
+            "2. Knowledge Base",
+            "3. Inference Engine",
+            "4. Decision Tree",
+            "5. Dataset Bias"
+          ],
+          descriptions: [
+            { letter: "A", text: "Stores specialist facts and IF–THEN rules inside an Expert System" },
+            { letter: "B", text: "A branching structure of tests converted into nested `if/elif/else` code" },
+            { letter: "C", text: "A practical rule-of-thumb shortcut for fast decision-making" },
+            { letter: "D", text: "Systematic errors caused by unrepresentative or skewed training data" },
+            { letter: "E", text: "The reasoning component that evaluates rules against user inputs" }
+          ],
+          answers: ["1-C", "2-A", "3-E", "4-B", "5-D"]
+        },
+        vocab: [
+          { term: "Artificial Intelligence", def: "Computer systems designed to perform tasks requiring human-like judgement and learning." },
+          { term: "Sensor Data", def: "Measurements (temperature, radio signals, images) collected from the physical world." },
+          { term: "Heuristic", def: "A practical rule-of-thumb strategy that speeds up complex problem solving." },
+          { term: "Expert System", def: "An AI program that emulates a human specialist using a knowledge base and rules." },
+          { term: "Knowledge Base", def: "The database of verified facts and rules inside an Expert System." },
+          { term: "Inference Engine", def: "The logic processor that applies rules to known facts to deduce conclusions." },
+          { term: "Decision Tree", def: "A flowchart-like branching model of conditional tests leading to outcomes." },
+          { term: "Machine Learning", def: "A branch of AI where algorithms learn patterns from data without explicit rules." },
+          { term: "Training Data", def: "Labeled sample data used to teach a Machine Learning model." },
+          { term: "Dataset Bias", def: "Skewed or incomplete training data that leads to unfair or inaccurate AI outputs." }
+        ]
+      },
+
+      // ==================== 14. GRADE 9 UNIT 4 ====================
+      {
+        id: "g9-u4",
+        grade: 9,
+        unit: 4,
+        accent: "fuchsia",
+        bookRef: "Oxford International Lower Secondary Computing Student Book 9 • Unit 4",
+        title: "Unit 4: Programming – The Fish Pond Plan",
+        mcq: [
+          { q: "What is the main purpose of building a mathematical computer model in 'The Fish Pond Plan'?", opts: ["To simulate water volume, fish capacity, and seasonal changes safely before building a real pond", "To play underwater music", "To replace fish food with pixels", "To draw a cartoon frog"], ans: "A" },
+          { q: "In an Input–Process–Output (IPO) table for the fish pond, which items belong in the INPUT column?", opts: ["Pond width, length, depth, monthly rainfall, and evaporation", "Maximum fish count and low-water warning", "The `print()` function", "The `for` loop header"], ans: "A" },
+          { q: "Why must pond dimensions be converted with `float(input(...))` instead of `int(input(...))`?", opts: ["Because measurements like `1.5` m depth contain decimals that `float()` preserves accurately", "Because `int()` causes a syntax error on numbers", "Because `float()` converts numbers into strings", "Because `int()` only accepts negative numbers"], ans: "A" },
+          { q: "If a rectangular pond has `width = 5.0` m, `length = 10.0` m, and `depth = 2.0` m, what is its `volume`?", opts: ["100.0 m³", "17.0 m³", "50.0 m³", "25.0 m³"], ans: "A" },
+          { q: "If the pond model allows `2` fish per cubic metre (`max_fish = volume * 2`), how many fish can a `120` m³ pond hold?", opts: ["240 fish", "60 fish", "122 fish", "120 fish"], ans: "A" },
+          { q: "Which Python loop header simulates water changes across all 12 months of a year?", opts: ["for month in range(1, 13):", "for month in range(1, 12):", "while month == 12:", "if month in 12:"], ans: "A" },
+          { q: "Which formula correctly updates the pond's water `volume` each month after `rainfall` adds water and `evaporation` removes water?", opts: ["volume = volume + rainfall - evaporation", "volume = rainfall - evaporation", "volume = volume * rainfall + evaporation", "volume = volume - rainfall + evaporation"], ans: "A" },
+          { q: "In Unit 4.6 ('Warnings and Advice'), if each fish requires at least `0.5` m³ of water (`min_volume = fish / 2`), when should the low-water alert trigger?", opts: ["if volume < min_volume:", "if volume > min_volume:", "if volume == 0:", "if rainfall > evaporation:"], ans: "A" },
+          { q: "If `min_volume` is `150.0` m³ and current `volume` drops to `132.5` m³, how much top-up water should the program advise adding?", opts: ["17.5 m³ (`min_volume - volume`)", "150.0 m³", "282.5 m³", "132.5 m³"], ans: "A" },
+          { q: "A student runs `volume = width * length * depth` without converting `input()`, causing `TypeError: can't multiply sequence by non-int`. Why did this happen?", opts: ["`input()` returns text strings by default, which cannot be multiplied together without `float()` conversion", "Python cannot multiply three variables", "The variable names are too long", "`*` is not a valid Python operator"], ans: "A" }
+        ],
+        shortAns: [
+          { q: "Complete an Input–Process–Output (IPO) breakdown for calculating initial pond volume and maximum fish stock.", ans: "Input: width, length, depth. Process: volume = width * length * depth; max_fish = int(volume * 2). Output: initial water volume (m³) and maximum fish capacity." },
+          { q: "Explain why `float()` is preferred over `int()` when reading physical measurements in Python.", ans: "Real-world measurements such as `2.5` metres include fractional decimal values; `float()` stores decimals accurately whereas `int()` rejects or truncates them." },
+          { q: "Describe what happens inside the 12-month simulation loop (`for month in range(1, 13):`) in Units 4.4–4.5.", ans: "For each month 1 through 12, the program adds monthly rainfall to `volume`, subtracts monthly evaporation from `volume`, and checks whether `volume` stays above the safe minimum." },
+          { q: "Write the Python `if` statement that checks if `volume` has fallen below `min_volume` and prints a warning with the exact amount of water needed.", ans: "`if volume < min_volume:`\n`    print('WARNING: Low water! Add', min_volume - volume, 'm3 of water.')`" },
+          { q: "Trace the water balance: A pond starts Month 4 with `volume = 185` m³ and `min_volume = 180` m³. During Month 4, `rainfall = 8` m³ and `evaporation = 21` m³. Calculate the new `volume` and state whether the warning triggers.", ans: "New volume = 185 + 8 - 21 = 172 m³. Since 172 < 180 (`min_volume`), the warning triggers and advises adding 8 m³ of water." }
+        ],
+        matching: {
+          terms: [
+            "1. Mathematical Model",
+            "2. IPO Table",
+            "3. float(input())",
+            "4. range(1, 13)",
+            "5. Threshold Alert"
+          ],
+          descriptions: [
+            { letter: "A", text: "Converts typed user measurements into decimal numbers" },
+            { letter: "B", text: "Generates month numbers 1 through 12 for a full-year simulation" },
+            { letter: "C", text: "A conditional `if` warning triggered when water drops below safe limits" },
+            { letter: "D", text: "Uses equations and variables in code to simulate a real-world system" },
+            { letter: "E", text: "Organizes a program's Inputs, Processes, and Outputs before coding" }
+          ],
+          answers: ["1-D", "2-E", "3-A", "4-B", "5-C"]
+        },
+        vocab: [
+          { term: "Mathematical Model", def: "A representation of a real-world system using equations, variables, and code." },
+          { term: "Simulation", def: "Running a computer model over time to test how a system responds to changes." },
+          { term: "IPO Table", def: "A design table mapping a program's Inputs, Processes, and Outputs." },
+          { term: "float()", def: "A Python function that converts text or integers into floating-point decimal numbers." },
+          { term: "TypeError", def: "A Python runtime error caused by performing an operation on incompatible data types." },
+          { term: "Volume", def: "The 3D water capacity of the pond calculated as `width * length * depth`." },
+          { term: "Evaporation", def: "Water loss subtracted from the pond's volume during each simulated month." },
+          { term: "Rainfall", def: "Water gain added to the pond's volume during each simulated month." },
+          { term: "range(1, 13)", def: "A Python sequence generating integers 1 to 12 (stopping before 13)." },
+          { term: "Threshold", def: "A critical boundary value (such as `min_volume`) that triggers a warning." }
+        ]
+      }
+    ];
+
+    let activeGrade = 'all';
+    let activeUnit = 'all';
+    let searchQuery = '';
+    let allKeysShown = false;
+    const singleKeyStates = {};
+
+    const ACCENT_STYLES = {
+      sky: { pill: "bg-sky-100 text-sky-800 border-sky-200", border: "border-t-sky-600", dot: "bg-sky-500" },
+      teal: { pill: "bg-teal-100 text-teal-800 border-teal-200", border: "border-t-teal-600", dot: "bg-teal-500" },
+      indigo: { pill: "bg-indigo-100 text-indigo-800 border-indigo-200", border: "border-t-indigo-600", dot: "bg-indigo-500" },
+      violet: { pill: "bg-violet-100 text-violet-800 border-violet-200", border: "border-t-violet-600", dot: "bg-violet-500" },
+      blue: { pill: "bg-blue-100 text-blue-800 border-blue-200", border: "border-t-blue-600", dot: "bg-blue-500" },
+      purple: { pill: "bg-purple-100 text-purple-800 border-purple-200", border: "border-t-purple-600", dot: "bg-purple-500" },
+      fuchsia: { pill: "bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200", border: "border-t-fuchsia-600", dot: "bg-fuchsia-500" }
+    };
+
+    function escapeHTML(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br>");
+    }
+
+    function getFilteredWorksheets() {
+      return WORKSHEETS_DATA.filter(ws => {
+        const gradeMatch = activeGrade === 'all' || String(ws.grade) === activeGrade;
+        const unitMatch = activeUnit === 'all' || String(ws.unit) === activeUnit;
+        if (!gradeMatch || !unitMatch) return false;
+        if (!searchQuery.trim()) return true;
+
+        const q = searchQuery.toLowerCase();
+        const blob = [
+          `grade ${ws.grade}`,
+          `unit ${ws.unit}`,
+          ws.bookRef,
+          ws.title,
+          ...ws.mcq.map(m => m.q + " " + m.opts.join(" ")),
+          ...ws.shortAns.map(s => s.q),
+          ...ws.matching.terms,
+          ...ws.matching.descriptions.map(d => d.text),
+          ...ws.vocab.map(v => v.term)
+        ].join(" ").toLowerCase();
+
+        return blob.includes(q);
+      });
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarIndex');
+      const visibleIds = new Set(getFilteredWorksheets().map(w => w.id));
+      const grades = [1, 2, 3, 4, 6, 8, 9];
+
+      nav.innerHTML = grades.map(g => {
+        const pair = WORKSHEETS_DATA.filter(w => w.grade === g);
+        const s = ACCENT_STYLES[pair[0].accent];
+        return `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${s.dot}"></span>
+                <span>Grade ${g}</span>
+              </span>
+              <span class="text-[10px] font-semibold text-slate-400">Book ${g}</span>
+            </div>
+            <div class="space-y-1 pl-2 border-l-2 border-slate-200">
+              ${pair.map(ws => {
+                const isMatched = visibleIds.has(ws.id);
+                const shortLabel = ws.title.replace(/^Unit \d+:\s*/, '');
+                return `
+                  <button onclick="jumpToWorksheet('${ws.id}')"
+                    class="w-full text-left py-1 px-1.5 rounded hover:bg-white text-slate-700 hover:text-indigo-700 transition block truncate ${isMatched ? '' : 'opacity-40'}"
+                    title="${ws.title}">
+                    <span class="font-bold text-indigo-700">U${ws.unit}:</span> ${shortLabel}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ========== Educational Illustrations (Grades 1–6 focus) ==========
+    function getIllustration(ws) {
+      // Only show rich visuals for Grades 1–6 (Scratch-heavy units)
+      if (ws.grade > 6) {
+        return `
+          <div class="mb-6 p-4 rounded-xl border border-slate-200 bg-slate-50/80 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Key Idea</p>
+            <p class="text-xs text-slate-700 leading-relaxed">${ws.title.replace(/^Unit \d+:\s*/, '')} — use the questions below to check your understanding of the programming concepts in this unit.</p>
+          </div>
+        `;
+      }
+
+      const illustrations = {
+        "g1-u3": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-sky-200 bg-sky-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 mb-3">Visual: Scratch Stage, Sprite & Algorithm</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 320 180" class="w-full max-w-[320px] h-auto rounded-lg border border-sky-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stage -->
+                <rect x="10" y="10" width="220" height="140" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <text x="20" y="28" font-size="11" font-weight="700" fill="#0369a1">STAGE</text>
+                <!-- Cat sprite -->
+                <ellipse cx="70" cy="95" rx="22" ry="18" fill="#f97316"/>
+                <circle cx="62" cy="88" r="4" fill="#fff"/><circle cx="78" cy="88" r="4" fill="#fff"/>
+                <circle cx="63" cy="88" r="2" fill="#000"/><circle cx="79" cy="88" r="2" fill="#000"/>
+                <path d="M55 78 L48 65 L58 72 Z" fill="#f97316"/><path d="M85 78 L92 65 L82 72 Z" fill="#f97316"/>
+                <text x="55" y="125" font-size="10" font-weight="600" fill="#c2410c">Sprite (Cat)</text>
+                <!-- Mouse pointer -->
+                <path d="M160 55 L175 70 L168 72 L180 95 L172 98 L160 75 L152 80 Z" fill="#0f172a"/>
+                <text x="185" y="70" font-size="10" font-weight="600" fill="#334155">Mouse Pointer</text>
+                <!-- Arrow showing follow -->
+                <path d="M95 95 Q130 80 155 70" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+                <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/></marker></defs>
+                <!-- Algorithm steps -->
+                <rect x="245" y="20" width="70" height="120" rx="4" fill="#f0f9ff" stroke="#0ea5e9"/>
+                <text x="252" y="38" font-size="9" font-weight="700" fill="#0369a1">Algorithm</text>
+                <text x="252" y="55" font-size="8" fill="#334155">1. Start</text>
+                <text x="252" y="70" font-size="8" fill="#334155">2. Point to</text>
+                <text x="252" y="82" font-size="8" fill="#334155">   mouse</text>
+                <text x="252" y="97" font-size="8" fill="#334155">3. Move</text>
+                <text x="252" y="112" font-size="8" fill="#334155">4. Repeat</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>Stage</strong> = the background area where sprites act.</p>
+                <p><strong>Sprite</strong> = a character (Cat, Hedgehog) controlled by code.</p>
+                <p><strong>Algorithm</strong> = clear step-by-step instructions in the right order.</p>
+                <p><strong>Input</strong> = mouse / keys you give the computer.</p>
+                <p><strong>Output</strong> = what you see or hear on the Stage.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g1-u4": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-sky-200 bg-sky-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 mb-3">Visual: Green Flag, Costumes & Speech Bubble</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 340 160" class="w-full max-w-[340px] h-auto rounded-lg border border-sky-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Green Flag -->
+                <rect x="15" y="40" width="8" height="70" fill="#64748b"/>
+                <path d="M23 40 L70 55 L23 70 Z" fill="#22c55e"/>
+                <text x="15" y="125" font-size="9" font-weight="600" fill="#15803d">when green flag clicked</text>
+                <!-- Costumes -->
+                <ellipse cx="130" cy="70" rx="20" ry="16" fill="#a78bfa"/>
+                <text x="115" y="100" font-size="9" fill="#5b21b6">Costume 1</text>
+                <ellipse cx="190" cy="70" rx="20" ry="16" fill="#c084fc"/>
+                <text x="175" y="100" font-size="9" fill="#5b21b6">Costume 2</text>
+                <path d="M155 70 L170 70" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr2)"/>
+                <defs><marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#7c3aed"/></marker></defs>
+                <text x="145" y="55" font-size="8" fill="#6d28d9">next costume</text>
+                <!-- Speech bubble -->
+                <ellipse cx="280" cy="55" rx="45" ry="25" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="255" y="52" font-size="11" font-weight="700" fill="#92400e">Hello!</text>
+                <text x="255" y="66" font-size="10" fill="#92400e">for 2 secs</text>
+                <path d="M250 75 L240 90 L260 78 Z" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="240" y="115" font-size="9" fill="#b45309">say block</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>Green Flag</strong> starts the whole script.</p>
+                <p><strong>Costume</strong> = different poses of the same sprite (walking / flying).</p>
+                <p><strong>next costume</strong> creates simple animation.</p>
+                <p><strong>say</strong> block makes a speech bubble appear.</p>
+                <p><strong>Bug</strong> = a mistake; <strong>Debugging</strong> = finding and fixing it.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g2-u3": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-teal-200 bg-teal-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800 mb-3">Visual: Decomposition + Simple Flowchart</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 360 170" class="w-full max-w-[360px] h-auto rounded-lg border border-teal-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Big problem -->
+                <rect x="10" y="60" width="70" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="18" y="78" font-size="9" font-weight="700" fill="#92400e">Big Game</text>
+                <text x="22" y="92" font-size="8" fill="#92400e">Problem</text>
+                <path d="M80 80 L110 80" stroke="#0d9488" stroke-width="2" marker-end="url(#arr3)"/>
+                <!-- Small steps -->
+                <rect x="115" y="20" width="55" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+                <text x="120" y="38" font-size="8" fill="#115e59">Click frog</text>
+                <rect x="115" y="55" width="55" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+                <text x="120" y="73" font-size="8" fill="#115e59">Frog jumps</text>
+                <rect x="115" y="90" width="55" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+                <text x="122" y="108" font-size="8" fill="#115e59">Add score</text>
+                <rect x="115" y="125" width="55" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+                <text x="122" y="143" font-size="8" fill="#115e59">Say points</text>
+                <text x="115" y="165" font-size="9" font-weight="600" fill="#0f766e">Decomposition</text>
+                <!-- Flowchart -->
+                <rect x="200" y="15" width="70" height="28" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="210" y="33" font-size="8" fill="#0369a1">Start</text>
+                <path d="M235 43 L235 55" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="195" y="55" width="80" height="28" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="205" y="73" font-size="8" fill="#166534">Click frog?</text>
+                <path d="M235 83 L235 95" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="195" y="95" width="80" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                <text x="208" y="113" font-size="8" fill="#92400e">Jump + Score</text>
+                <path d="M235 123 L235 135" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="200" y="135" width="70" height="28" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="215" y="153" font-size="8" fill="#991b1b">End</text>
+                <text x="290" y="90" font-size="9" font-weight="600" fill="#0f766e">Flowchart</text>
+                <defs><marker id="arr3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#0d9488"/></marker></defs>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>Decomposition</strong> = break a big problem into smaller steps.</p>
+                <p><strong>Algorithm</strong> = the ordered plan written before coding.</p>
+                <p><strong>If–Then</strong> = a decision rule (if condition is true, then do this).</p>
+                <p><strong>Flowchart</strong> = boxes + arrows showing the exact path.</p>
+                <p>Always test the plan — wrong order = sequence error!</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g2-u4": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-teal-200 bg-teal-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800 mb-3">Visual: Frog Hop Game – Target, Score & Forever Loop</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 320 170" class="w-full max-w-[320px] h-auto rounded-lg border border-teal-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Target rings -->
+                <circle cx="100" cy="85" r="55" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+                <circle cx="100" cy="85" r="38" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                <circle cx="100" cy="85" r="22" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+                <circle cx="100" cy="85" r="10" fill="#f87171"/>
+                <text x="90" y="88" font-size="9" font-weight="700" fill="#7f1d1d">10</text>
+                <text x="130" y="50" font-size="8" fill="#854d0e">5 pts</text>
+                <text x="145" y="85" font-size="8" fill="#166534">2 pts</text>
+                <!-- Frog -->
+                <ellipse cx="100" cy="30" rx="18" ry="14" fill="#22c55e"/>
+                <circle cx="93" cy="26" r="3" fill="#fff"/><circle cx="107" cy="26" r="3" fill="#fff"/>
+                <circle cx="94" cy="26" r="1.5" fill="#000"/><circle cx="108" cy="26" r="1.5" fill="#000"/>
+                <text x="85" y="55" font-size="9" font-weight="600" fill="#15803d">Frog</text>
+                <!-- Score variable -->
+                <rect x="200" y="25" width="90" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                <text x="210" y="42" font-size="10" font-weight="700" fill="#0369a1">Score = 0</text>
+                <text x="210" y="55" font-size="8" fill="#0369a1">variable</text>
+                <!-- Forever loop -->
+                <rect x="200" y="85" width="90" height="55" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="210" y="105" font-size="9" font-weight="700" fill="#92400e">forever</text>
+                <text x="210" y="120" font-size="8" fill="#92400e">if touching</text>
+                <text x="210" y="132" font-size="8" fill="#92400e">color → score</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>when this sprite clicked</strong> makes the frog jump.</p>
+                <p><strong>forever</strong> loop keeps checking the landing colour.</p>
+                <p><strong>if touching color</strong> awards different points for each ring.</p>
+                <p><strong>Variable (Score)</strong> stores and updates the player’s points.</p>
+                <p>Always <strong>set Score to 0</strong> when the green flag is clicked.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g3-u3": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 mb-3">Visual: Input → Process → Output</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 360 150" class="w-full max-w-[360px] h-auto rounded-lg border border-indigo-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Input -->
+                <rect x="10" y="40" width="90" height="60" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="30" y="60" font-size="10" font-weight="700" fill="#1d4ed8">INPUT</text>
+                <text x="20" y="78" font-size="8" fill="#1e40af">ask & wait</text>
+                <text x="25" y="90" font-size="8" fill="#1e40af">keyboard</text>
+                <path d="M100 70 L130 70" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr4)"/>
+                <!-- Process -->
+                <rect x="135" y="40" width="90" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                <text x="150" y="60" font-size="10" font-weight="700" fill="#4338ca">PROCESS</text>
+                <text x="145" y="78" font-size="8" fill="#3730a3">answer * 2</text>
+                <text x="150" y="90" font-size="8" fill="#3730a3">or + 10</text>
+                <path d="M225 70 L255 70" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr4)"/>
+                <!-- Output -->
+                <rect x="260" y="40" width="90" height="60" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="275" y="60" font-size="10" font-weight="700" fill="#be185d">OUTPUT</text>
+                <text x="275" y="78" font-size="8" fill="#9d174d">say result</text>
+                <text x="270" y="90" font-size="8" fill="#9d174d">speech bubble</text>
+                <text x="100" y="130" font-size="9" fill="#4338ca">Use a forever loop so the program keeps listening for new inputs!</text>
+                <defs><marker id="arr4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#4f46e5"/></marker></defs>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>ask … and wait</strong> shows a question and pauses for typing.</p>
+                <p><strong>answer</strong> block holds whatever the user typed.</p>
+                <p>Green <strong>Operator</strong> blocks do the maths (+, −, ×, ÷).</p>
+                <p>Wrap sensing checks inside a <strong>forever</strong> loop so keys work any time.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g3-u4": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800 mb-3">Visual: Pen Extension – Drawing a Square</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 320 170" class="w-full max-w-[320px] h-auto rounded-lg border border-indigo-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stage -->
+                <rect x="15" y="15" width="160" height="140" rx="4" fill="#f8fafc" stroke="#64748b"/>
+                <!-- Drawn square -->
+                <rect x="45" y="45" width="80" height="80" fill="none" stroke="#7c3aed" stroke-width="3"/>
+                <!-- Bug / sprite at corner -->
+                <circle cx="125" cy="45" r="10" fill="#22c55e"/>
+                <text x="120" y="49" font-size="8" fill="#fff">🐞</text>
+                <!-- Labels -->
+                <text x="70" y="40" font-size="9" fill="#5b21b6">move 80</text>
+                <text x="130" y="90" font-size="9" fill="#5b21b6">turn 90°</text>
+                <!-- Code side -->
+                <rect x="190" y="20" width="120" height="130" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+                <text x="200" y="40" font-size="9" font-weight="700" fill="#5b21b6">repeat (4)</text>
+                <text x="205" y="58" font-size="8" fill="#4c1d95">  move (80)</text>
+                <text x="205" y="72" font-size="8" fill="#4c1d95">  turn right (90)</text>
+                <text x="200" y="95" font-size="8" fill="#6d28d9">pen down</text>
+                <text x="200" y="110" font-size="8" fill="#6d28d9">set pen size</text>
+                <text x="200" y="125" font-size="8" fill="#6d28d9">erase all</text>
+                <text x="200" y="140" font-size="8" fill="#6d28d9">pen up</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>pen down</strong> = start drawing a trail; <strong>pen up</strong> = stop drawing.</p>
+                <p><strong>erase all</strong> clears the Stage before a new shape.</p>
+                <p>A square needs <strong>repeat (4)</strong> + turn <strong>90°</strong> each corner.</p>
+                <p>A triangle needs turn <strong>120°</strong> (because 3 × 120° = 360°).</p>
+                <p>Change the number in <strong>move ( )</strong> to make sides longer or shorter.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g4-u3": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-violet-200 bg-violet-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-violet-800 mb-3">Visual: Quiz Program Structure</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 340 160" class="w-full max-w-[340px] h-auto rounded-lg border border-violet-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="140" height="50" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+                <text x="30" y="40" font-size="9" font-weight="700" fill="#5b21b6">ask "Capital of France?"</text>
+                <text x="30" y="55" font-size="8" fill="#6d28d9">and wait → answer</text>
+                <path d="M90 70 L90 85" stroke="#7c3aed" stroke-width="2"/>
+                <rect x="30" y="85" width="120" height="55" rx="6" fill="#f5f3ff" stroke="#8b5cf6"/>
+                <text x="40" y="105" font-size="9" font-weight="700" fill="#5b21b6">if answer = "Paris"</text>
+                <text x="45" y="120" font-size="8" fill="#16a34a">then +1 Score</text>
+                <text x="45" y="133" font-size="8" fill="#dc2626">else "Wrong!"</text>
+                <rect x="190" y="30" width="120" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="200" y="48" font-size="10" font-weight="700" fill="#1d4ed8">Score = 0</text>
+                <text x="200" y="62" font-size="8" fill="#1e40af">set at start</text>
+                <rect x="190" y="90" width="120" height="40" rx="6" fill="#fce7f3" stroke="#db2777"/>
+                <text x="200" y="108" font-size="9" font-weight="700" fill="#be185d">join "Well done "</text>
+                <text x="200" y="122" font-size="8" fill="#9d174d">Name + Score</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>ask + answer</strong> gets the player’s reply.</p>
+                <p><strong>if … then … else</strong> gives different feedback for right / wrong.</p>
+                <p>Use <strong>change Score by 1</strong> (not set) so points add up.</p>
+                <p><strong>join</strong> block builds a personal message with the player’s name.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g4-u4": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-violet-200 bg-violet-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-violet-800 mb-3">Visual: Multi-Sprite Game – Collisions, Lives & Broadcast</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 340 160" class="w-full max-w-[340px] h-auto rounded-lg border border-violet-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Player -->
+                <ellipse cx="60" cy="80" rx="18" ry="14" fill="#3b82f6"/>
+                <text x="48" y="105" font-size="9" fill="#1d4ed8">Player</text>
+                <!-- Enemy -->
+                <ellipse cx="160" cy="80" rx="16" ry="14" fill="#ef4444"/>
+                <text x="148" y="105" font-size="9" fill="#b91c1c">Enemy</text>
+                <!-- Collision flash -->
+                <path d="M90 70 L130 70" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="95" y="60" font-size="8" fill="#b45309">touching?</text>
+                <!-- HUD -->
+                <rect x="230" y="20" width="90" height="55" rx="6" fill="#fef3c7" stroke="#d97706"/>
+                <text x="240" y="40" font-size="9" font-weight="700" fill="#92400e">Score: 12</text>
+                <text x="240" y="55" font-size="9" font-weight="700" fill="#92400e">Lives: 2</text>
+                <text x="240" y="68" font-size="8" fill="#b45309">Timer: 18</text>
+                <!-- Broadcast -->
+                <rect x="230" y="95" width="90" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="240" y="113" font-size="9" font-weight="700" fill="#991b1b">broadcast</text>
+                <text x="240" y="126" font-size="8" fill="#991b1b">"Game Over"</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p><strong>touching [sprite]?</strong> detects collisions.</p>
+                <p>Lose a life → <strong>change Lives by −1</strong> and reset position.</p>
+                <p><strong>broadcast</strong> + <strong>when I receive</strong> coordinates Game Over / You Win across sprites.</p>
+                <p>Always show sprites and reset variables under the green flag.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g6-u3": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-blue-200 bg-blue-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 mb-3">Visual: Running Total – Input, Variable & Forever Loop</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 360 150" class="w-full max-w-[360px] h-auto rounded-lg border border-blue-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="55" width="70" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="25" y="78" font-size="9" font-weight="700" fill="#1d4ed8">ask number</text>
+                <path d="M85 75 L115 75" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+                <rect x="120" y="45" width="100" height="60" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+                <text x="130" y="65" font-size="9" font-weight="700" fill="#4338ca">total = total</text>
+                <text x="145" y="80" font-size="9" font-weight="700" fill="#4338ca">+ answer</text>
+                <text x="140" y="95" font-size="8" fill="#3730a3">variable</text>
+                <path d="M220 75 L250 75" stroke="#2563eb" stroke-width="2" marker-end="url(#arr5)"/>
+                <rect x="255" y="55" width="90" height="40" rx="6" fill="#fce7f3" stroke="#db2777"/>
+                <text x="265" y="78" font-size="9" font-weight="700" fill="#be185d">say "total is "</text>
+                <text x="30" y="30" font-size="9" fill="#1e40af">set total to 0  (OUTSIDE the forever loop!)</text>
+                <rect x="15" y="110" width="330" height="28" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                <text x="80" y="128" font-size="9" fill="#92400e">forever { ask → add to total → say new total }</text>
+                <defs><marker id="arr5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#2563eb"/></marker></defs>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p>Initialise <strong>total = 0</strong> above the forever loop.</p>
+                <p>Inside the loop: ask → add answer to total → display.</p>
+                <p>The built-in <strong>answer</strong> is overwritten each ask; a custom variable keeps the running sum.</p>
+              </div>
+            </div>
+          </div>`,
+
+        "g6-u4": `
+          <div class="mb-6 p-4 rounded-xl border-2 border-blue-200 bg-blue-50/70 avoid-break">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 mb-3">Visual: Frog Maze – Coordinates, Walls & Snake</p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+              <svg viewBox="0 0 340 170" class="w-full max-w-[340px] h-auto rounded-lg border border-blue-300 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                <!-- Maze outline -->
+                <rect x="20" y="20" width="180" height="130" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+                <!-- Walls -->
+                <rect x="50" y="20" width="12" height="80" fill="#475569"/>
+                <rect x="100" y="70" width="12" height="80" fill="#475569"/>
+                <rect x="140" y="20" width="12" height="60" fill="#475569"/>
+                <!-- Frog -->
+                <circle cx="40" cy="130" r="10" fill="#22c55e"/>
+                <text x="30" y="155" font-size="8" fill="#15803d">Frog</text>
+                <!-- Snake -->
+                <ellipse cx="160" cy="50" rx="14" ry="10" fill="#ef4444"/>
+                <text x="148" y="70" font-size="8" fill="#b91c1c">Snake</text>
+                <!-- Gift -->
+                <rect x="170" y="120" width="18" height="18" rx="2" fill="#fbbf24" stroke="#d97706"/>
+                <text x="165" y="150" font-size="8" fill="#92400e">Gift</text>
+                <!-- Coords -->
+                <text x="220" y="40" font-size="9" font-weight="700" fill="#1e40af">X: −240 → +240</text>
+                <text x="220" y="55" font-size="9" font-weight="700" fill="#1e40af">Y: −180 → +180</text>
+                <text x="220" y="80" font-size="8" fill="#334155">Center = (0, 0)</text>
+                <text x="220" y="100" font-size="8" fill="#334155">change y by +10 = UP</text>
+                <text x="220" y="115" font-size="8" fill="#334155">touching color? = wall</text>
+                <text x="220" y="130" font-size="8" fill="#334155">repeat until touching</text>
+                <text x="220" y="145" font-size="8" fill="#334155">Frog → "caught you!"</text>
+              </svg>
+              <div class="text-xs text-slate-700 space-y-1.5 flex-1">
+                <p>Scratch stage centre is <strong>(0, 0)</strong>.</p>
+                <p><strong>change y by positive</strong> moves the frog upward.</p>
+                <p><strong>touching color</strong> stops the frog walking through walls.</p>
+                <p>Snake uses <strong>repeat until touching Frog</strong> then says “caught you!” and stops all.</p>
+                <p>Custom modules (My Blocks) keep scripts tidy: startup, movement, endgame.</p>
+              </div>
+            </div>
+          </div>`
+      };
+
+      return illustrations[ws.id] || `
+        <div class="mb-6 p-4 rounded-xl border border-slate-200 bg-slate-50/80 avoid-break">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Key Idea</p>
+          <p class="text-xs text-slate-700">${ws.title}</p>
+        </div>
+      `;
+    }
+
+    function renderWorksheets() {
+      const container = document.getElementById('worksheetsContainer');
+      const filtered = getFilteredWorksheets();
+      const totalItems = filtered.length * 30;
+      document.getElementById('statsBadge').textContent = `${filtered.length} Worksheet${filtered.length === 1 ? '' : 's'} • ${totalItems} Items`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-2xs">
+            <h3 class="text-base font-extrabold text-slate-900">No matching worksheets found</h3>
+            <p class="text-xs text-slate-500 mt-1">Try clearing the search box or resetting Grade/Unit filters.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ws => {
+        const s = ACCENT_STYLES[ws.accent];
+        const keyVisible = allKeysShown || !!singleKeyStates[ws.id];
+
+        return `
+          <article id="${ws.id}" class="worksheet-card bg-white rounded-2xl border border-slate-200 border-t-4 ${s.border} p-6 sm:p-8 shadow-2xs scroll-mt-36">
+            <!-- Worksheet Header -->
+            <div class="border-b-2 border-slate-800 pb-4 mb-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold border ${s.pill}">
+                    GRADE ${ws.grade} • UNIT ${ws.unit}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">${ws.bookRef}</span>
+                </div>
+                <span class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                  Practice Worksheet • 30 Items
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-4">
+                ${ws.title}
+              </h2>
+
+              <!-- Student Name / Class / Date Header -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div class="sm:col-span-5 flex items-end gap-1.5">
+                  <span class="shrink-0">Student Name:</span>
+                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                </div>
+                <div class="sm:col-span-4 flex items-end gap-1.5">
+                  <span class="shrink-0">Class / Section:</span>
+                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                </div>
+                <div class="sm:col-span-3 flex items-end gap-1.5">
+                  <span class="shrink-0">Date:</span>
+                  <div class="border-b border-slate-400 flex-1 h-4"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concept Illustration (especially helpful for Grades 1–6) -->
+            ${getIllustration(ws)}
+
+            <!-- PART A: Multiple Choice (10 Questions) -->
+            <section class="mb-7">
+              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Part A: Multiple Choice Questions</h3>
+                <span class="text-xs font-bold text-slate-600">Circle the correct letter A, B, C, or D (10 × 1 = 10 marks)</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                ${ws.mcq.map((m, idx) => `
+                  <div class="avoid-break p-3.5 rounded-xl border border-slate-200 bg-slate-50/40">
+                    <p class="text-xs font-bold text-slate-900 mb-2 leading-relaxed">
+                      <span class="text-indigo-700 mr-1">${idx + 1}.</span>${escapeHTML(m.q)}
+                    </p>
+                    <ul class="space-y-1 text-xs text-slate-700 pl-0.5">
+                      ${['A', 'B', 'C', 'D'].map((ltr, oIdx) => `
+                        <li class="flex items-start gap-2">
+                          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-slate-400 text-[10px] font-bold shrink-0 mt-0.5">${ltr}</span>
+                          <span>${escapeHTML(m.opts[oIdx])}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- PART B: Short Answer (5 Questions) -->
+            <section class="mb-7">
+              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Part B: Short Answer Questions</h3>
+                <span class="text-xs font-bold text-slate-600">Write clear, complete answers on the lines below (5 × 2 = 10 marks)</span>
+              </div>
+              <div class="space-y-4">
+                ${ws.shortAns.map((sa, idx) => `
+                  <div class="avoid-break">
+                    <p class="text-xs font-bold text-slate-900 mb-1 leading-relaxed">
+                      <span class="text-indigo-700 mr-1">${idx + 1}.</span>${escapeHTML(sa.q)}
+                    </p>
+                    <div class="write-line"></div>
+                    <div class="write-line"></div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- PART C: Matching Questions (5 Items) -->
+            <section class="mb-7 avoid-break">
+              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Part C: Matching Questions</h3>
+                <span class="text-xs font-bold text-slate-600">Match each numbered term (1–5) with its description (A–E) (5 × 1 = 5 marks)</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+                <div class="md:col-span-5 space-y-2">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Terms / Blocks</p>
+                  ${ws.matching.terms.map(t => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-900">
+                      ${escapeHTML(t)}
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="md:col-span-7 space-y-2">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Descriptions</p>
+                  ${ws.matching.descriptions.map(d => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 flex items-start gap-2">
+                      <span class="font-extrabold text-indigo-700 shrink-0">${d.letter}.</span>
+                      <span>${escapeHTML(d.text)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <!-- Answer Strip -->
+              <div class="mt-3 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap items-center justify-between gap-3 text-xs font-extrabold text-slate-800">
+                <span>Write your matching letters here:</span>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono">
+                  <span>1. ______</span>
+                  <span>2. ______</span>
+                  <span>3. ______</span>
+                  <span>4. ______</span>
+                  <span>5. ______</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- PART D: Computing Vocabulary (10 Terms) -->
+            <section class="mb-6 avoid-break">
+              <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2 rounded-lg mb-3.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Part D: Computing Vocabulary</h3>
+                <span class="text-xs font-bold text-slate-600">Define each key unit term in your own words (10 × 1 = 10 marks)</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
+                ${ws.vocab.map((v, idx) => `
+                  <div class="flex items-end gap-2">
+                    <span class="text-xs font-extrabold text-slate-900 shrink-0 pb-0.5">
+                      <span class="text-indigo-700">${idx + 1}.</span> ${escapeHTML(v.term)}:
+                    </span>
+                    <div class="vocab-line flex-1"></div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- Toggleable Teacher Answer Key -->
+            <div class="pt-4 border-t border-dashed border-slate-300">
+              <div class="no-print flex flex-wrap items-center justify-between gap-2">
+                <button onclick="toggleSingleKey('${ws.id}')"
+                  class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5">
+                  <span>${keyVisible ? 'Hide Teacher Answer Key' : 'Show Teacher Answer Key'}</span>
+                </button>
+                <span class="text-[11px] font-medium text-slate-400">Grade ${ws.grade} Unit ${ws.unit} Answer Key (Hidden when printing unless toggled open)</span>
+              </div>
+
+              <div class="answer-key-box mt-4 p-4 sm:p-5 rounded-xl bg-amber-50/95 border border-amber-300 text-xs text-slate-800 ${keyVisible ? '' : 'hidden hidden-print'}">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-amber-200">
+                  <span class="font-extrabold text-amber-900 uppercase tracking-wider">
+                    Teacher Answer Key — Grade ${ws.grade} Unit ${ws.unit} (Total: 35 Marks)
+                  </span>
+                  <span class="text-[11px] font-bold text-amber-800">${ws.title}</span>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div>
+                    <p class="font-extrabold text-slate-900 mb-1">Part A: Multiple Choice (10 Marks)</p>
+                    <p class="font-mono text-[11px] bg-white p-2.5 rounded-lg border border-amber-200 leading-relaxed">
+                      ${ws.mcq.map((m, i) => `Q${i + 1}: ${m.ans}`).join('  |  ')}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="font-extrabold text-slate-900 mb-1">Part B: Short Answer Model Solutions (10 Marks)</p>
+                    <ol class="list-decimal pl-4 space-y-1 text-slate-700 leading-relaxed">
+                      ${ws.shortAns.map(sa => `<li>${escapeHTML(sa.ans)}</li>`).join('')}
+                    </ol>
+                  </div>
+
+                  <div>
+                    <p class="font-extrabold text-slate-900 mb-1">Part C: Matching Answers (5 Marks)</p>
+                    <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-amber-200">
+                      ${ws.matching.answers.join('   |   ')}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="font-extrabold text-slate-900 mb-1">Part D: Computing Vocabulary Definitions (10 Marks)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 bg-white p-2.5 rounded-lg border border-amber-200 text-[11px]">
+                      ${ws.vocab.map((v, i) => `
+                        <div><span class="font-bold text-slate-900">${i + 1}. ${escapeHTML(v.term)}:</span> ${escapeHTML(v.def)}</div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setGradeFilter(grade) {
+      activeGrade = grade;
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        if (btn.dataset.grade === grade) {
+          btn.className = "grade-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white transition";
+        } else {
+          btn.className = "grade-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      renderSidebar();
+      renderWorksheets();
+    }
+
+    function setUnitFilter(unit) {
+      activeUnit = unit;
+      document.querySelectorAll('.unit-btn').forEach(btn => {
+        if (btn.dataset.unit === unit) {
+          btn.className = "unit-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-700 shadow-2xs transition";
+        } else {
+          btn.className = "unit-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+      renderSidebar();
+      renderWorksheets();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderSidebar();
+      renderWorksheets();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      handleSearch('');
+    }
+
+    function resetFilters() {
+      activeGrade = 'all';
+      activeUnit = 'all';
+      clearSearch();
+      setGradeFilter('all');
+      setUnitFilter('all');
+    }
+
+    function jumpToWorksheet(wsId) {
+      const ws = WORKSHEETS_DATA.find(w => w.id === wsId);
+      if (ws) {
+        if (activeGrade !== 'all' && activeGrade !== String(ws.grade)) {
+          setGradeFilter('all');
+        }
+        if (activeUnit !== 'all' && activeUnit !== String(ws.unit)) {
+          setUnitFilter('all');
+        }
+      }
+      setTimeout(() => {
+        const el = document.getElementById(wsId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+
+    function toggleSingleKey(wsId) {
+      singleKeyStates[wsId] = !singleKeyStates[wsId];
+      renderWorksheets();
+    }
+
+    function toggleAllKeys() {
+      allKeysShown = !allKeysShown;
+      WORKSHEETS_DATA.forEach(ws => {
+        singleKeyStates[ws.id] = allKeysShown;
+      });
+      document.getElementById('toggleAllKeysLabel').textContent = allKeysShown
+        ? 'Hide All Answer Keys'
+        : 'Show All Answer Keys';
+      renderWorksheets();
+      showToast(allKeysShown ? 'All 14 Teacher Answer Keys are now visible' : 'All 14 Teacher Answer Keys are now hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'oxford_computing_practice_hub_illustrated.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloaded oxford_computing_practice_hub.html');
+      } catch (err) {
+        showToast('Download blocked in embedded sandbox.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebar();
+      renderWorksheets();
+    });
+  </script>
+</body>
+</html>
